@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Meterline · LLM Cost Optimizer</title>
+<meta name="description" content="See what your LLM workload really costs and what you could save.">
+<meta property="og:title" content="Meterline">
+<meta property="og:description" content="Cut LLM spend without cutting quality.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/preview.css">
+</head>
+<body>
+<header class="px-head" id="pxHead"><a class="px-logo" href="#flight">Meter<em>line</em></a><a class="px-btn" href="#tool">Run numbers</a></header>
+<main>
+<section class="flight" id="flight" data-ch="1" aria-label="A scroll journey through twenty AI models, each popping up where it was made: the orbit of models, Redmond Phi, San Francisco GPT and Claude, Mountain View Gemini, Menlo Park Llama, Memphis Grok, Toronto Command, New York Hugging Face, the Atlantic night side, London DeepMind, Paris Mistral, Freiburg Flux, Munich Stable Diffusion, over the North Pole, Abu Dhabi Falcon, Bengaluru Sarvam, Beijing GLM, Hangzhou DeepSeek and Qwen, Shanghai MiniMax, Seongnam HyperCLOVA X, Tokyo Sakana, then inside to the Meterline website.">
+ <div class="pin" id="flightPin">
+  <div class="flight-progress" aria-hidden="true"></div>
+  <canvas id="pxCanvas" aria-hidden="true"></canvas>
+  <div class="px-inside-bg" aria-hidden="true"></div>
+  <button class="px-skip" id="pxSkip" type="button">Skip intro &#8595;</button>
+  <button class="px-sound" id="pxSound" type="button" aria-pressed="false" aria-label="Toggle ambient sound"><i></i><i></i><i></i><i></i></button>
+  <div class="px-place" id="pxPlace" aria-hidden="true"><b>EARTH</b><span>SCROLL &#8595;</span></div>
+  <button class="pixel-next" id="pixelNext" type="button" aria-label="Next place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="px-coords" id="pxCoords" aria-hidden="true">STEP 01 / 25</div>
+  <div class="px-tip" id="pxTip" aria-hidden="true"></div>
+  <div class="px-hint" id="pxHint" aria-hidden="true">Hover the markers &middot; Drag the Earth</div>
+ </div>
+</section>
+<div class="wrap">
+
+<section class="countband reveal" aria-label="Meterline at a glance">
+<span class="chip">The countdown</span>
+<h2>Every month you wait, <span class="serif">the meter runs</span></h2>
+<div class="counttiles">
+<div class="counttile"><b data-count="900" data-prefix="$">$0</b><span>Example bill today / month</span></div>
+<div class="counttile"><b data-count="70" data-suffix="%">0%</b><span>Of easy traffic routed down</span></div>
+<div class="counttile"><b data-count="5">0</b><span>Savings levers, in order</span></div>
+<div class="counttile"><b data-count="18">0</b><span>Models compared, priced</span></div>
+</div>
+<p class="muted">The example: 100,000 chats a month on Claude Sonnet 4. Your numbers go in below.</p>
+</section>
+<div class="ornament" aria-hidden="true"><i></i></div>
+<section id="atlas" class="card reveal" aria-label="Model atlas">
+<span class="chip">The model atlas</span>
+<h2>Every stop, <span class="serif">on one map</span></h2>
+<p class="muted">The twenty places from the journey, each model where it was actually made. Hover a stop to highlight it, tap one to fly back to that point on the Earth — stops fill in as you visit them.</p>
+<div class="atlas-progress"><div class="atlas-track" aria-hidden="true"><i id="atlasFill"></i></div><span id="atlasCount" role="status">0 of 20 stops visited</span></div>
+<div class="atlas-grid" id="atlasGrid"></div>
+</section>
+<div class="ornament" aria-hidden="true"><i></i></div>
+<section id="story" class="card reveal"><span class="chip">The order of the day</span>
+<h2>Savings, <span class="serif">in sequence</span></h2>
+<p class="muted">Five levers, applied in this order so no saving is ever counted twice.</p>
+<div class="timeline">
+<div class="tl-row"><div class="tl-num">I</div><div class="tl-main"><strong>Downgrade</strong><span>Every line is repriced on the cheapest model that still meets your quality tier.</span></div><span class="tl-tag">First</span></div>
+<div class="tl-row"><div class="tl-num">II</div><div class="tl-main"><strong>Routing</strong><span>70% of easy requests move to a small model; the hard ones stay where they are.</span></div><span class="tl-tag">Then</span></div>
+<div class="tl-row"><div class="tl-num">III</div><div class="tl-main"><strong>Caching</strong><span>Repeated system prompts are billed once at the cache-read price, not every time.</span></div><span class="tl-tag">Then</span></div>
+<div class="tl-row"><div class="tl-num">IV</div><div class="tl-main"><strong>Batch</strong><span>Work that can wait 24 hours moves to batch pricing where the provider offers it.</span></div><span class="tl-tag">Then</span></div>
+<div class="tl-row"><div class="tl-num">V</div><div class="tl-main"><strong>Committed</strong><span>A final 20% for committed-use pricing, applied last to whatever is left.</span></div><span class="tl-tag">Last</span></div>
+</div>
+</section>
+<div class="ornament" aria-hidden="true"><i></i></div>
+<section class="card reveal"><span class="chip">Social proof · mocked</span><h2>Mocked social proof</h2>
+<p class="quote">“We found five figures a year in an afternoon.”</p>
+<p class="muted">Mocked quote, fictional beta user. Labelled mocked per brief.</p></section>
+
+<section id="tool" class="card tilt reveal">
+<span class="chip">Orbit 01 · The intake</span>
+<h2>Describe it, <span class="serif">plainly</span></h2>
+<div class="presetrow" role="group" aria-label="Example workloads"><span class="preset-label">Try an example:</span><button type="button" class="preset" data-preset="support" aria-pressed="false">Support bot</button><button type="button" class="preset" data-preset="rag" aria-pressed="false">RAG assistant</button><button type="button" class="preset" data-preset="code" aria-pressed="false">Code copilot</button><button type="button" class="preset" data-preset="batch" aria-pressed="false">Overnight batch</button></div>
+<label>Describe your workload
+<textarea id="intakeText" rows="3" maxlength="2000" placeholder="Support bot on Claude Sonnet, 100k chats/month, 1500 input tokens, long system prompt, 30% can wait overnight"></textarea></label>
+<button id="parseBtn" type="button">Parse description</button>
+<p id="msg" role="status"></p>
+<p id="inferred"></p>
+<div id="lines"></div>
+<button id="addLine" type="button">+ Add line</button>
+<button id="resetBtn" type="button" class="secondary">Reset example</button>
+</section>
+
+<section id="ledger" class="card reveal" aria-label="Results">
+<span class="chip">Orbit 02 · The ledger</span>
+<h2>The savings <span class="serif">ledger</span></h2>
+<div class="controlrow currency-row" role="group" aria-label="Currency">
+<div class="cur-top"><span class="control-label">Currency</span><div class="cur-pills"><button type="button" class="curbtn" data-cur="USD" aria-pressed="true">$ USD</button><button type="button" class="curbtn" data-cur="INR" aria-pressed="false">&#8377; INR</button><button type="button" class="curbtn" data-cur="EUR" aria-pressed="false">&euro; EUR</button><button type="button" class="curbtn" data-cur="GBP" aria-pressed="false">&pound; GBP</button></div></div>
+<div class="cur-all">
+<label>Search every currency<input type="search" id="curSearch" placeholder="Code or name — IDR, yen, franc&hellip;" autocomplete="off" aria-label="Search currencies by code or name"></label>
+<label>All currencies<select id="curSelect" aria-label="All currencies"></select></label>
+</div>
+<span class="muted" id="curNote" role="status"></span>
+</div>
+<div class="stats">
+<div class="stat"><span class="stat-label">Current monthly</span><div class="big" id="rCurrent">–</div></div>
+<div class="stat"><span class="stat-label">Optimised monthly</span><div class="big" id="rOpt">–</div></div>
+<div class="stat stat-hero"><span class="stat-label">Annual savings</span><div class="big" id="rAnnual">–</div></div>
+<div class="stat stat-ring"><div class="ringwrap"><div class="ring" id="saveRing"></div><span id="savePct">–</span></div><span class="stat-label">of spend saved</span></div>
+</div>
+<p id="rKind"></p>
+<p class="perline" id="perLine"></p>
+<p class="muted">Levers apply in order — downgrade, routing (70% of easy requests to a small model), caching, batch, then 20% committed — so no saving is counted twice.</p>
+<div class="controlrow" role="group" aria-label="Savings levers included"><span class="control-label">Levers included — tap to switch one off:</span><button type="button" class="toggle" data-toggle="downgrade" aria-pressed="true">Downgrade <span class="toggle-state">On</span></button><button type="button" class="toggle" data-toggle="routing" aria-pressed="true">Routing <span class="toggle-state">On</span></button><button type="button" class="toggle" data-toggle="caching" aria-pressed="true">Caching <span class="toggle-state">On</span></button><button type="button" class="toggle" data-toggle="batch" aria-pressed="true">Batch <span class="toggle-state">On</span></button><button type="button" class="toggle" data-toggle="committed" aria-pressed="true">Committed <span class="toggle-state">On</span></button></div>
+<div id="levers"></div>
+<div id="rows"></div>
+<div class="forecast">
+<h3>12-month forecast</h3>
+<p class="muted">If traffic grows every month, the saving grows with it. Drag to set monthly growth — each bar is that month&rsquo;s saving.</p>
+<label>Traffic growth <span id="growthVal">5% / month</span><input type="range" id="growthRange" min="0" max="20" step="1" value="5" aria-label="Monthly traffic growth percent"></label>
+<div class="chartwrap"><svg id="forecastChart" viewBox="0 0 640 230" role="img" aria-label="Monthly savings over the next 12 months"></svg></div>
+<div class="fstats">
+<div class="fstat"><span class="stat-label">Saved over 12 months</span><div class="fval" id="fCum">&ndash;</div></div>
+<div class="fstat"><span class="stat-label">Month 12 spend, current</span><div class="fval" id="fCur12">&ndash;</div></div>
+<div class="fstat"><span class="stat-label">Month 12 spend, optimised</span><div class="fval" id="fOpt12">&ndash;</div></div>
+</div>
+<p class="muted" id="fNote"></p>
+</div>
+</section>
+
+<section id="beforeAfter" class="card ba-card" aria-label="Before and after comparison">
+<div class="ba-head"><div><span class="chip">Before / After</span>
+<h2>See the drop, <span class="serif">side by side</span></h2>
+<p class="muted">Your current spend against the optimised spend, drawn to scale. Drag the slider to reveal the after.</p></div>
+<div class="ba-pct"><strong id="baPct">&ndash;</strong><span>of spend saved</span></div></div>
+<div class="ba-rows">
+<div class="ba-row"><span class="ba-label"><small>Before</small>Current spend</span><div class="ba-track" aria-hidden="true"><div class="ba-fill ba-fill-current" id="baFillCurrent"></div></div><span class="ba-amount" id="baCurrent">&ndash;</span></div>
+<div class="ba-row"><span class="ba-label"><small>After</small>Optimised spend</span><div class="ba-track" aria-hidden="true"><div class="ba-fill ba-fill-opt" id="baFillOpt"></div></div><span class="ba-amount" id="baOpt">&ndash;</span></div>
+</div>
+<div class="ba-stage" id="baStage" aria-hidden="true"><div class="ba-stage-current" id="baStageCurrent"></div><div class="ba-stage-opt" id="baStageOpt"></div><span class="ba-stage-tag ba-stage-tag-after">After</span><span class="ba-stage-tag ba-stage-tag-before">Before</span><div class="ba-divider" id="baDivider"></div></div>
+<label class="ba-slider-label" for="baRange">Reveal optimised spend<input type="range" id="baRange" min="0" max="100" step="1" value="50" aria-label="Reveal optimised spend" aria-valuetext="Showing 50% of the optimised spend"></label>
+<div class="ba-ends" aria-hidden="true"><span>Before</span><span>After</span></div>
+<p class="ba-note" id="baNote" role="status"></p>
+</section>
+
+<section class="card reveal"><span class="chip">Orbit 03 · The receipt</span><h2>Keep the <span class="serif">receipt</span></h2>
+<div class="grid">
+<label>Email<input type="email" id="leadEmail" autocomplete="email"></label>
+<label>Company (optional)<input id="leadCompany"></label>
+<label>Role (optional)<input id="leadRole"></label>
+<label>Spend band<select id="leadBand"><option value="">Select</option><option>&lt;$500</option><option>$500–5k</option><option>$5k+</option></select></label>
+</div>
+<button id="downloadBtn" type="button">Download report</button>
+<button id="copyBtn" type="button" class="secondary">Copy summary</button>
+<button id="csvBtn" type="button" class="secondary">Download CSV</button>
+<div class="share-wrap">
+<div class="share-card" id="shareCard" aria-label="Your savings card preview">
+<svg class="share-earth" viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges"><g fill="#f6ead3"><rect x="24" y="4" width="16" height="8"/><rect x="16" y="12" width="32" height="8"/><rect x="8" y="20" width="48" height="24"/><rect x="16" y="44" width="32" height="8"/><rect x="24" y="52" width="16" height="8"/></g><g fill="#a41226"><rect x="16" y="20" width="16" height="8"/><rect x="40" y="28" width="8" height="16"/><rect x="24" y="36" width="8" height="8"/><rect x="16" y="44" width="8" height="8"/></g></svg>
+<div><small>Your numbers &middot; Meterline</small>
+<strong id="shareAnnual">&ndash;</strong>
+<p><span id="shareCurrent">&ndash;</span> &rarr; <span id="shareOpt">&ndash;</span></p>
+<p id="sharePct">&ndash;</p></div>
+</div>
+<div class="share-actions"><button id="shareCardBtn" type="button">Share card</button>
+<p id="shareMsg" role="status"></p></div>
+</div>
+<p id="saveMsg" role="status"></p>
+</section>
+
+<section id="gallery" class="card reveal" aria-label="Model price catalogue"><span class="chip">Orbit 04 &middot; The gallery</span>
+<h2>Every price, <span class="serif">on the table</span></h2>
+<p class="muted">All the models Meterline compares, priced per 1M tokens. Search, filter by tier, or put any model on workload line 1 to see what it does to your bill.</p>
+<div class="catalogue-controls">
+<label>Search models<input type="search" id="catSearch" placeholder="Claude, Gemini, Groq&hellip;" autocomplete="off"></label>
+<label>Sort by<select id="catSort"><option value="input">Cheapest input</option><option value="output">Cheapest output</option><option value="name">Name A&ndash;Z</option></select></label>
+</div>
+<div class="controlrow" role="group" aria-label="Filter by quality tier"><span class="control-label">Tier</span><button type="button" class="tierbtn" data-tier="all" aria-pressed="true">All</button><button type="button" class="tierbtn" data-tier="flagship" aria-pressed="false">Flagship</button><button type="button" class="tierbtn" data-tier="mid" aria-pressed="false">Mid</button><button type="button" class="tierbtn" data-tier="small" aria-pressed="false">Small</button></div>
+<p class="muted" id="catCount" role="status"></p>
+<div id="catalogue"></div>
+<p id="catMsg" role="status"></p>
+</section>
+
+<section id="faq" class="card reveal"><span class="chip">Questions</span><h2>Asked, <span class="serif">answered</span></h2>
+<details><summary>Is my data stored?</summary><p>Only if you save a report; public pages hide email/company. This preview keeps everything in your browser tab.</p></details>
+<details><summary>How accurate is this?</summary><p>Deterministic maths from published prices; verify in PRICING_SOURCES.md.</p></details>
+<details><summary>Does AI do the maths?</summary><p>No. AI only parses text; cost engine is code.</p></details>
+<details><summary>What if AI is off?</summary><p>Manual form works fully.</p></details>
+<details><summary>Which providers?</summary><p>OpenAI, Anthropic, Google, Mistral, DeepSeek, Groq open-weight.</p></details>
+<details><summary>What do the example presets do?</summary><p>They fill the form with a typical workload — a support bot, a RAG assistant with a classification pass, a code copilot, or overnight batch summarisation — so you can see the ledger move before entering your own numbers. Every field stays editable.</p></details>
+<details><summary>Are the converted currency figures exact?</summary><p>They are conversions for illustration. The quick pills use rough fixed rates (&#8377;90, &euro;0.92 or &pound;0.79 to the dollar); every other currency in the All currencies list converts at a live USD rate when it can be fetched, or an embedded approximate rate when it cannot — the ledger always shows the rate used. Providers bill in USD, so treat converted figures as a guide, not a quote.</p></details>
+<details><summary>What does the 12-month forecast assume?</summary><p>That provider prices stay put, the levers you have switched on keep applying, and traffic compounds at the growth rate you set. Switch a lever off above and the forecast follows.</p></details>
+</section>
+
+</div>
+<footer class="bloomfoot"><div class="foot-word">Meterline</div><p>One planet · Many minds · One bill</p><a class="px-btn" href="#tool">Run my numbers</a></footer>
+</main>
+<div class="savings-pill" id="savingsPill">
+<button type="button" class="savings-pill-main" id="savingsPillMain" aria-label="Jump to your savings results"><span class="savings-pill-dot" aria-hidden="true"></span><span>You could save <span class="savings-pill-amount" id="savingsPillAmount">&ndash;</span>/year</span><span class="savings-pill-arrow" aria-hidden="true">&darr;</span></button>
+<button type="button" class="savings-pill-dismiss" id="savingsPillDismiss" aria-label="Dismiss savings pill">&times;</button>
+</div>
+<div class="pixel-burst" id="pixelBurst" aria-hidden="true"></div>
+<script src="/preview-0.js"></script>
+<script src="/preview-1.js"></script>
+</body>
+</html>
