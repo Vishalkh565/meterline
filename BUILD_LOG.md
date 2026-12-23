@@ -12,7 +12,7 @@ Built: architectural editorial redesign committed; security scan of repo and liv
 
 ## 2026-12-24
 
-Built: ported Vishal's approved final Meterline Preview design live — burgundy field, cream curved cards, Cormorant/Space Mono, pixel-Earth journey (25 steps, 20 model stops, travel line, dive inside), Model Atlas, countdown, lever sequence, presets, lever toggles, all-currency selector, 12-month forecast, 18-model catalogue, CSV export, sticky savings pill, Before/After slider, pixel-burst, Your-numbers card. Engine gained lever-toggle support with tests. Commit day 3 of 5. Blocked: 3 real customer conversations (author-only), commit days 25–26 Dec still to come.
+Built: ported Vishal's approved final Meterline Preview design live — burgundy field, cream curved cards, Cormorant/Space Mono, pixel-Earth journey (25 steps, 20 model stops, travel line, dive inside), Model Atlas, countdown, lever sequence, presets, lever toggles, all-currency selector, 12-month forecast, 18-model catalogue, CSV export, sticky savings pill, Before/After slider, pixel-burst, Your-numbers card. Engine gained lever-toggle support with tests. Commit day 3 of 5. Later 24 Dec: live Earth rebuilt to match the approved preview exactly — round orthographic pixel sphere (Americas left, Africa/Europe right), burgundy grid field, SKIP INTRO/sound/EARTH-SCROLL pills, chevron, no card or savings pill over the intro; screenshot-compared phone/iPad/desktop. Blocked: 3 real customer conversations (author-only), commit days 25–26 Dec still to come.
 
 ## 2026-12-25 to 2026-12-26
 

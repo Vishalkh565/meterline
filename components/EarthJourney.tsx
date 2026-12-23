@@ -31,7 +31,7 @@ interface Step {
   zoom: number;
 }
 
-const stopStep = (stop: number, zoom = 2.15): Step => ({
+const stopStep = (stop: number, zoom = 2.7): Step => ({
   kind: 'stop',
   stop,
   cx: ATLAS[stop].x,
@@ -40,31 +40,31 @@ const stopStep = (stop: number, zoom = 2.15): Step => ({
 });
 
 const STEPS: Step[] = [
-  { kind: 'intro', cx: 50, cy: 43, zoom: 0.72 }, // 01 EARTH / SCROLL — far view
-  { kind: 'orbit', cx: 50, cy: 43, zoom: 0.88 }, // 02 THE ORBIT
+  { kind: 'intro', cx: 38.3, cy: 38.9, zoom: 1 }, // lat 20, lon -42 · 01 EARTH / SCROLL — far view
+  { kind: 'orbit', cx: 44, cy: 40, zoom: 1.14 }, // 02 THE ORBIT
   stopStep(0), // 03 Redmond · Phi
-  stopStep(1, 2.5), // 04 San Francisco · GPT
-  stopStep(2, 2.5), // 05 San Francisco · Claude
-  stopStep(3, 2.5), // 06 Mountain View · Gemini
-  stopStep(4, 2.5), // 07 Menlo Park · Llama
+  stopStep(1, 3.1), // 04 San Francisco · GPT
+  stopStep(2, 3.1), // 05 San Francisco · Claude
+  stopStep(3, 3.1), // 06 Mountain View · Gemini
+  stopStep(4, 3.1), // 07 Menlo Park · Llama
   stopStep(5), // 08 Memphis · Grok
   stopStep(6), // 09 Toronto · Command
   stopStep(7), // 10 New York · Hugging Face
-  { kind: 'night', cx: 40, cy: 40, zoom: 1.12 }, // 11 NIGHT SIDE
-  stopStep(8, 2.3), // 12 London · DeepMind
-  stopStep(9, 2.3), // 13 Paris · Mistral
-  stopStep(10, 2.3), // 14 Freiburg · FLUX
-  stopStep(11, 2.3), // 15 Munich · Stable Diffusion
-  { kind: 'pole', cx: 50, cy: 9, zoom: 1.65 }, // 16 NORTH POLE
+  { kind: 'night', cx: 40, cy: 40, zoom: 1.35 }, // 11 NIGHT SIDE
+  stopStep(8, 2.9), // 12 London · DeepMind
+  stopStep(9, 2.9), // 13 Paris · Mistral
+  stopStep(10, 2.9), // 14 Freiburg · FLUX
+  stopStep(11, 2.9), // 15 Munich · Stable Diffusion
+  { kind: 'pole', cx: 50, cy: 9, zoom: 1.9 }, // 16 NORTH POLE
   stopStep(12), // 17 Abu Dhabi · Falcon
   stopStep(13), // 18 Bengaluru · Sarvam
-  stopStep(14, 2.3), // 19 Beijing · GLM
-  stopStep(15, 2.3), // 20 Hangzhou · DeepSeek
-  stopStep(16, 2.3), // 21 Hangzhou · Qwen
-  stopStep(17, 2.3), // 22 Shanghai · MiniMax
-  stopStep(18, 2.3), // 23 Seongnam · HyperCLOVA X
+  stopStep(14, 2.9), // 19 Beijing · GLM
+  stopStep(15, 2.9), // 20 Hangzhou · DeepSeek
+  stopStep(16, 2.9), // 21 Hangzhou · Qwen
+  stopStep(17, 2.9), // 22 Shanghai · MiniMax
+  stopStep(18, 2.9), // 23 Seongnam · HyperCLOVA X
   stopStep(19), // 24 Tokyo · Sakana
-  { kind: 'inside', cx: ATLAS[19].x, cy: ATLAS[19].y, zoom: 6.5 }, // 25 INSIDE
+  { kind: 'inside', cx: ATLAS[19].x, cy: ATLAS[19].y, zoom: 7.5 }, // 25 INSIDE
 ];
 
 const TOTAL_STEPS = STEPS.length; // 25
@@ -120,15 +120,31 @@ const CARVE: Blob[] = [
   [20, 57, 4, 3], // Baltic
 ];
 
-const COLS = 120;
-const ROWS = 60;
+const COLS = 144;
+const ROWS = 72;
 const WORLD_W = 1200;
-const WORLD_H = 600;
-const CELL = WORLD_W / COLS;
+const WORLD_H = 1200;
+const DISC_R = 560;
+const DEG = Math.PI / 180;
+
+/** Orthographic sphere projection: lon/lat -> world px on the round disc. */
+function project(lon: number, lat: number, lonC: number, latC: number) {
+  const dLon = (lon - lonC) * DEG;
+  const la = lat * DEG;
+  const lc = latC * DEG;
+  const x = Math.cos(la) * Math.sin(dLon);
+  const y = Math.sin(la) * Math.cos(lc) - Math.cos(la) * Math.sin(lc) * Math.cos(dLon);
+  const z = Math.sin(la) * Math.sin(lc) + Math.cos(la) * Math.cos(lc) * Math.cos(dLon);
+  return { x: WORLD_W / 2 + DISC_R * x, y: WORLD_H / 2 - DISC_R * y, z };
+}
+const camLonLat = (cx: number, cy: number) => ({
+  lon: (cx / 100) * 360 - 180,
+  lat: 90 - (cy / 100) * 180,
+});
 
 interface Tile {
-  x: number;
-  y: number;
+  lon: number;
+  lat: number;
   edge: boolean;
   hash: number;
   shade: number;
@@ -161,60 +177,40 @@ const TILES: Tile[] = (() => {
         !land[r][(c + 1) % COLS] || !land[r][(c + COLS - 1) % COLS] ||
         r === 0 || r === ROWS - 1 || !land[r - 1][c] || !land[r + 1][c];
       const hash = ((Math.sin(c * 127.1 + r * 311.7) * 43758.5453) % 1 + 1) % 1;
-      tiles.push({ x: c * CELL, y: r * CELL, edge, hash, shade: Math.abs(r - ROWS / 2) / (ROWS / 2) });
+      tiles.push({ lon: ((c + 0.5) / COLS) * 360 - 180, lat: 90 - ((r + 0.5) / ROWS) * 180, edge, hash, shade: Math.abs(r - ROWS / 2) / (ROWS / 2) });
     }
   }
   return tiles;
 })();
 
 /** City-light points for the night side: a sparse subset of land tiles. */
-const CITY_LIGHTS = TILES.filter((t) => t.hash > 0.93);
+const CITY_LIGHTS = TILES.filter((t) => t.hash > 0.965);
 
 /* ------------------------------------------------------------------ */
-/* Travel line geometry (black dotted arc, 46 squares + packet)        */
+/* Travel line geometry — great-circle arcs projected on the sphere    */
 /* ------------------------------------------------------------------ */
 
-const pt = (s: AtlasStop) => ({ x: (s.x / 100) * WORLD_W, y: (s.y / 100) * WORLD_H });
-
-/** Quadratic-bezier arc between consecutive stops, lifted off the chord. */
-function arcPoints(a: { x: number; y: number }, b: { x: number; y: number }, n = 24) {
-  const mx = (a.x + b.x) / 2;
-  const my = (a.y + b.y) / 2;
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const lift = Math.min(90, len * 0.32);
-  const cx = mx - (dy / len) * lift * 0.35;
-  const cy = my - lift; // arcs bow toward the pole
-  const pts: { x: number; y: number }[] = [];
+/** Slerp between two stops, sampled; lifted slightly off the surface. */
+function arcSamples(a: AtlasStop, b: AtlasStop, n = 20) {
+  const va = [Math.cos(a.lat*DEG)*Math.cos(a.lon*DEG), Math.cos(a.lat*DEG)*Math.sin(a.lon*DEG), Math.sin(a.lat*DEG)];
+  const vb = [Math.cos(b.lat*DEG)*Math.cos(b.lon*DEG), Math.cos(b.lat*DEG)*Math.sin(b.lon*DEG), Math.sin(b.lat*DEG)];
+  const dot = Math.min(1, Math.max(-1, va[0]*vb[0]+va[1]*vb[1]+va[2]*vb[2]));
+  const ang = Math.acos(dot) || 0.0001;
+  const pts: { lon: number; lat: number }[] = [];
   for (let i = 0; i <= n; i++) {
     const t = i / n;
-    const u = 1 - t;
-    pts.push({ x: u * u * a.x + 2 * u * t * cx + t * t * b.x, y: u * u * a.y + 2 * u * t * cy + t * t * b.y });
+    const ka = Math.sin((1-t)*ang)/Math.sin(ang);
+    const kb = Math.sin(t*ang)/Math.sin(ang);
+    const x = ka*va[0]+kb*vb[0], y = ka*va[1]+kb*vb[1], z = ka*va[2]+kb*vb[2];
+    pts.push({ lon: Math.atan2(y, x)/DEG, lat: Math.asin(Math.max(-1,Math.min(1,z)))/DEG });
   }
-  return { pts, cx, cy };
+  return pts;
 }
-
-const SEGMENTS = ATLAS.slice(0, -1).map((s, i) => arcPoints(pt(s), pt(ATLAS[i + 1])));
-const ARC_PATH = SEGMENTS.map((seg, i) => {
-  const a = pt(ATLAS[i]);
-  const b = pt(ATLAS[i + 1]);
-  return `${i === 0 ? `M ${a.x} ${a.y}` : ''} Q ${seg.cx.toFixed(1)} ${seg.cy.toFixed(1)} ${b.x} ${b.y}`;
-}).join(' ');
-
-/** 46 squares spaced evenly along the whole arc. */
-const ARC_SQUARES: { x: number; y: number; frac: number }[] = (() => {
-  const all = SEGMENTS.flatMap((s) => s.pts);
-  return Array.from({ length: 46 }, (_, i) => {
-    const frac = i / 45;
-    const p = all[Math.min(all.length - 1, Math.round(frac * (all.length - 1)))];
-    return { x: p.x, y: p.y, frac };
-  });
-})();
+const ARC_SAMPLES = ATLAS.slice(0, -1).flatMap((s, i) => arcSamples(s, ATLAS[i + 1]));
 
 /** How far along the 20-stop arc the flight is, 0..1, from camera pos. */
 function arcFrac(pos: number): number {
-  const stopPos = STOP_STEP; // camera pos at each stop
+  const stopPos = STOP_STEP;
   if (pos <= stopPos[0]) return 0;
   for (let i = 0; i < stopPos.length - 1; i++) {
     if (pos <= stopPos[i + 1]) {
@@ -223,11 +219,6 @@ function arcFrac(pos: number): number {
     }
   }
   return 1;
-}
-
-function packetAt(frac: number) {
-  const all = SEGMENTS.flatMap((s) => s.pts);
-  return all[Math.min(all.length - 1, Math.max(0, Math.round(frac * (all.length - 1))))];
 }
 
 /* ------------------------------------------------------------------ */
@@ -267,6 +258,16 @@ export default function EarthJourney() {
   const [hover, setHover] = useState<number | null>(null);
   const [reduced, setReduced] = useState(false);
   const [picked, setPicked] = useState(0); // reduced-motion selected stop
+  const [introT, setIntroT] = useState(0);
+
+  /* Preview intro timeline: outline draws, tiles build over ~2.45s. */
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setIntroT(1); return; }
+    let raf = 0; const t0 = performance.now();
+    const tick = (t: number) => { const k = Math.min(1, (t - t0) / 2450); setIntroT(k); if (k < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   /* Scroll progress + pin size, rAF-throttled. */
   useEffect(() => {
@@ -326,176 +327,160 @@ export default function EarthJourney() {
     };
   }, [pos, reduced]);
 
-  const fit = Math.min((pin.w * 0.96) / WORLD_W, (pin.h * 0.8) / WORLD_H);
-  const scale = fit * camera.zoom;
-  const tx = pin.w / 2 - (camera.cx / 100) * WORLD_W * scale;
-  // Reduced motion: the stage is a static block, so centre in it, not the pin.
+  // Preview framing: round disc ~74% of phone width, centre 50%/45%.
+  const discD = pin.w < 640
+    ? Math.min(pin.w * 0.74, pin.h * 0.35)
+    : Math.min(pin.w * 0.52, pin.h * 0.74);
+  const scale = (discD / (2 * DISC_R)) * camera.zoom;
+  const tx = pin.w / 2 - (WORLD_W / 2) * scale;
   const stageH = Math.max(300, Math.min(pin.w * 0.62, pin.vh * 0.68));
-  const ty = reduced
-    ? stageH / 2 - (camera.cy / 100) * WORLD_H * scale
-    : pin.h * 0.45 - (camera.cy / 100) * WORLD_H * scale;
+  const centreY = reduced ? stageH / 2 : pin.h * (0.45 - 0.03 * smooth((pos - 0.6) / 1.4));
+  const ty = centreY - (WORLD_H / 2) * scale;
+  const cam = camLonLat(camera.cx, camera.cy);
 
   /* Scene factors derived from camera position. */
-  const outline = reduced ? 1 : clamp01(pos * 1.5);
-  const build = reduced ? 1 : clamp01((pos - 0.15) / 1.1);
+  const outline = reduced ? 1 : Math.max(clamp01(introT / 0.39), clamp01(pos * 1.5));
+  const build = reduced ? 1 : Math.max(clamp01((introT - 0.5) / 0.5), clamp01((pos - 0.15) / 1.1));
   const night = reduced ? 0 : bell(pos, 10, 1.25);
   const aurora = reduced ? 0 : bell(pos, 15, 1.25);
   const orbit = reduced ? 0 : bell(pos, 1, 1.1);
   const dive = reduced ? 0 : clamp01((pos - 23.15) / 0.85);
   const inside = reduced ? 0 : clamp01((pos - 23.5) / 0.5);
   const arc = reduced ? 1 : arcFrac(pos);
-  const packet = packetAt(arc);
+  const arcPts = ARC_SAMPLES.map((q) => project(q.lon, q.lat, cam.lon, cam.lat));
+  const packet = arcPts[Math.min(arcPts.length - 1, Math.max(0, Math.round(arc * (arcPts.length - 1))))];
+  const arcPath = arcPts.map((q, i) => `${i === 0 ? 'M' : 'L'} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' ');
+  const arcSquares = Array.from({ length: 46 }, (_, i) => {
+    const frac = i / 45;
+    const q = arcPts[Math.min(arcPts.length - 1, Math.round(frac * (arcPts.length - 1)))];
+    return { ...q, frac };
+  });
   const visitedCount = reduced ? ATLAS.length : visited;
 
-  /* Canvas pixel Earth — redrawn whenever the flight moves. */
+  /* Canvas pixel Earth — round orthographic sphere, preview renderer. */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const dpr = Math.min(1.5, devicePixelRatio || 1);
-    const bw = Math.round(WORLD_W * 1.2 * dpr) > 1800 ? 1800 : Math.round(WORLD_W * 1.2 * dpr);
-    if (canvas.width !== bw) {
-      canvas.width = bw;
-      canvas.height = Math.round(bw / 2);
-    }
+    const bw = 1400;
+    if (canvas.width !== bw) { canvas.width = bw; canvas.height = bw; }
     const k = canvas.width / WORLD_W;
     ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.clearRect(0, 0, WORLD_W, WORLD_H);
-
-    const ex = WORLD_W / 2;
-    const ey = WORLD_H / 2;
-    const rx = WORLD_W / 2 - 8;
-    const ry = WORLD_H / 2 - 8;
+    const ex = WORLD_W / 2, ey = WORLD_H / 2, R = DISC_R;
 
     ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2);
-    ctx.clip();
-
-    // Ocean wash + faint dot grid
-    const ocean = ctx.createRadialGradient(ex, ey - 120, 80, ex, ey, rx);
-    ocean.addColorStop(0, 'rgba(248,238,217,0.16)');
-    ocean.addColorStop(0.65, 'rgba(164,18,38,0.14)');
-    ocean.addColorStop(1, 'rgba(56,6,15,0.35)');
-    ctx.fillStyle = ocean;
-    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-    ctx.fillStyle = 'rgba(217,160,168,0.20)';
-    for (let r = 0; r < ROWS; r += 2)
-      for (let c = 0; c < COLS; c += 2)
-        ctx.fillRect(c * CELL + CELL / 2 - 1, r * CELL + CELL / 2 - 1, 2, 2);
-
-    // Meridians + parallels, drawn in during the outline intro
-    ctx.strokeStyle = 'rgba(246,234,211,0.28)';
-    ctx.lineWidth = 1.2;
-    for (let i = 1; i < 12; i++) {
-      const f = Math.abs(i / 6 - 1);
-      ctx.beginPath();
-      ctx.ellipse(ex, ey, Math.max(2, rx * f), ry, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * outline);
+    ctx.beginPath(); ctx.arc(ex, ey, R, 0, Math.PI * 2); ctx.clip();
+    // Ocean: dark burgundy, lit upper-left
+    const ocean = ctx.createRadialGradient(ex - R * 0.35, ey - R * 0.4, R * 0.1, ex, ey, R);
+    ocean.addColorStop(0, 'rgba(164,18,38,0.34)');
+    ocean.addColorStop(0.55, 'rgba(92,0,32,0.30)');
+    ocean.addColorStop(1, 'rgba(43,0,18,0.62)');
+    ctx.fillStyle = ocean; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+    // Ocean speck dots + hollow squares
+    for (let lat = -80; lat <= 80; lat += 4) {
+      for (let lon = -180; lon < 180; lon += 4) {
+        const q = project(lon, lat, cam.lon, cam.lat);
+        if (q.z <= 0.02) continue;
+        const h = ((Math.sin(lon * 12.9898 + lat * 78.233) * 43758.5453) % 1 + 1) % 1;
+        if (h > 0.9) {
+          ctx.strokeStyle = 'rgba(246,234,211,0.55)'; ctx.lineWidth = 1.6;
+          const sz = 7 + h * 8;
+          ctx.strokeRect(q.x - sz / 2, q.y - sz / 2, sz, sz);
+        } else {
+          ctx.fillStyle = 'rgba(217,160,168,0.30)';
+          ctx.fillRect(q.x - 1.4, q.y - 1.4, 2.8, 2.8);
+        }
+      }
+    }
+    // Faint lat/long lines
+    ctx.strokeStyle = 'rgba(246,234,211,0.16)'; ctx.lineWidth = 1.2;
+    for (let lon = -180; lon < 180; lon += 30) {
+      ctx.beginPath(); let pen = false;
+      for (let lat = -90; lat <= 90; lat += 3) {
+        const q = project(lon, lat, cam.lon, cam.lat);
+        if (q.z <= 0) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(q.x, q.y); pen = true; } else ctx.lineTo(q.x, q.y);
+      }
       ctx.stroke();
     }
-    for (let i = 1; i < 6; i++) {
-      const y = (i / 6) * WORLD_H;
-      const half = rx * Math.sqrt(Math.max(0, 1 - ((y - ey) / ry) ** 2));
-      ctx.beginPath();
-      ctx.moveTo(ex - half * outline, y);
-      ctx.lineTo(ex + half * outline, y);
+    for (let lat = -60; lat <= 60; lat += 30) {
+      ctx.beginPath(); let pen = false;
+      for (let lon = -180; lon <= 180; lon += 3) {
+        const q = project(lon, lat, cam.lon, cam.lat);
+        if (q.z <= 0) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(q.x, q.y); pen = true; } else ctx.lineTo(q.x, q.y);
+      }
       ctx.stroke();
     }
-
-    // Land tiles: hollow continent edges first, filled tiles build in.
+    // Land pixel tiles: cream lit upper-left -> rose lower-right
     const scatter = dive * dive;
     for (const t of TILES) {
-      const filled = build > 0.12 + t.hash * 0.8;
+      const q = project(t.lon, t.lat, cam.lon, cam.lat);
+      if (q.z <= 0.015) continue;
+      const filled = build > 0.1 + t.hash * 0.82;
       if (!filled && !t.edge) continue;
-      const cx = t.x + CELL / 2;
-      const cy = t.y + CELL / 2;
-      const dx = cx - ex;
-      const dy = cy - ey;
+      const dx = q.x - ex, dy = q.y - ey;
       const dist = Math.hypot(dx, dy) || 1;
       const rush = scatter * (90 + t.hash * 340);
-      const px = cx + (dx / dist) * rush;
-      const py = cy + (dy / dist) * rush * 0.7;
-      const size = CELL - 1.6 + scatter * 7 * t.hash;
-      ctx.globalAlpha = (1 - dive * 0.92) * (t.edge ? 1 : 0.92);
+      const px = q.x + (dx / dist) * rush;
+      const py = q.y + (dy / dist) * rush;
+      const size = (27 + scatter * 26 * t.hash) * (0.5 + 0.5 * q.z);
+      ctx.globalAlpha = (1 - dive * 0.92) * Math.min(1, q.z * 3);
       if (filled) {
-        // Cream at the equator shading to peach/rose toward the poles.
-        ctx.fillStyle =
-          t.hash > 0.86 ? '#c1122f' : t.shade > 0.72 ? '#d9a0a8' : t.shade > 0.42 ? '#e8a58c' : '#f6ead3';
+        const light = (q.x - ex) / R * -0.5 + (q.y - ey) / R * -0.5; // upper-left lit
+        ctx.fillStyle = light > 0.18 ? '#f6ead3' : light > -0.12 ? '#ecd9bd' : light > -0.42 ? '#e0b7a4' : '#d9a0a8';
         ctx.fillRect(px - size / 2, py - size / 2, size, size);
+        if (t.hash > 0.972) { // tiny dark x marks, as in preview
+          ctx.strokeStyle = 'rgba(56,6,15,0.8)'; ctx.lineWidth = 1.6;
+          const m = size * 0.28;
+          ctx.beginPath();
+          ctx.moveTo(px - m, py - m); ctx.lineTo(px + m, py + m);
+          ctx.moveTo(px + m, py - m); ctx.lineTo(px - m, py + m);
+          ctx.stroke();
+        }
       } else {
-        ctx.strokeStyle = 'rgba(246,234,211,0.9)';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = 'rgba(246,234,211,0.9)'; ctx.lineWidth = 1.5;
         ctx.strokeRect(px - size / 2, py - size / 2, size, size);
       }
     }
     ctx.globalAlpha = 1;
-
-    // Night side: terminator sweep + city lights
+    // Night side
     if (night > 0.01) {
-      const termX = WORLD_W * (1.15 - night * 0.75);
-      const grad = ctx.createLinearGradient(termX - 260, 0, termX + 320, 0);
-      grad.addColorStop(0, 'rgba(20,2,8,0)');
-      grad.addColorStop(0.55, `rgba(20,2,8,${0.55 * night})`);
+      const grad = ctx.createLinearGradient(ex - R, 0, ex + R, 0);
+      grad.addColorStop(0, 'rgba(12,1,5,0)');
+      grad.addColorStop(0.55, `rgba(12,1,5,${0.5 * night})`);
       grad.addColorStop(1, `rgba(12,1,5,${0.88 * night})`);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-      ctx.strokeStyle = `rgba(232,165,140,${0.55 * night})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.ellipse(termX + 180, ey, 300, ry * 1.15, 0, Math.PI * 0.62, Math.PI * 1.38);
-      ctx.stroke();
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
       for (const t of CITY_LIGHTS) {
-        ctx.fillStyle = `rgba(232,165,140,${night * (0.35 + t.hash * 0.6)})`;
-        ctx.fillRect(t.x + 3, t.y + 3, 3.4, 3.4);
-      }
-      for (const s of ATLAS) {
-        const p = pt(s);
-        ctx.fillStyle = `rgba(248,238,217,${0.9 * night})`;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
-        ctx.fill();
+        const q = project(t.lon, t.lat, cam.lon, cam.lat);
+        if (q.z <= 0.05) continue;
+        ctx.fillStyle = `rgba(232,165,140,${night * (0.4 + t.hash * 0.6)})`;
+        ctx.fillRect(q.x - 2, q.y - 2, 4, 4);
       }
     }
-
-    // North pole aurora bands (the one teal accent)
+    // Aurora near pole
     if (aurora > 0.01) {
       for (let band = 0; band < 3; band++) {
         ctx.beginPath();
-        for (let x = 120; x <= WORLD_W - 120; x += 14) {
-          const y = 34 + band * 30 + Math.sin(x / 130 + band * 1.7) * 17;
-          if (x === 120) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+        for (let lon = -180; lon <= 180; lon += 4) {
+          const q = project(lon, 72 - band * 6 + Math.sin(lon * DEG * 2 + band) * 3, cam.lon, cam.lat);
+          if (q.z <= 0) continue;
+          ctx.lineTo(q.x, q.y);
         }
-        ctx.strokeStyle = `rgba(79,168,160,${aurora * (0.75 - band * 0.2)})`;
-        ctx.lineWidth = 9 - band * 2;
-        ctx.shadowColor = 'rgba(79,168,160,0.8)';
-        ctx.shadowBlur = 22 * aurora;
-        ctx.stroke();
+        ctx.strokeStyle = `rgba(79,168,160,${aurora * (0.7 - band * 0.18)})`;
+        ctx.lineWidth = 8 - band * 2; ctx.stroke();
       }
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = `rgba(246,234,211,${0.9 * aurora})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(ex, 16, 11, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = `rgba(79,168,160,${aurora})`;
-      ctx.beginPath();
-      ctx.arc(ex, 16, 4, 0, Math.PI * 2);
-      ctx.fill();
     }
-
     ctx.restore();
-
-    // Earth outline, drawn first in the intro
-    ctx.strokeStyle = 'rgba(246,234,211,0.95)';
-    ctx.lineWidth = 2.6;
+    // Rim
+    ctx.strokeStyle = 'rgba(246,234,211,0.85)'; ctx.lineWidth = 2.2;
     ctx.globalAlpha = 1 - dive;
     ctx.beginPath();
-    ctx.ellipse(ex, ey, rx, ry, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * outline);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-  }, [outline, build, night, aurora, dive]);
+    ctx.arc(ex, ey, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * outline);
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }, [outline, build, night, aurora, dive, cam.lon, cam.lat]);
 
   const scrollToStep = useCallback(
     (idx: number) => {
@@ -571,7 +556,9 @@ export default function EarthJourney() {
     }
   })();
 
-  const earthCentre = { x: tx + (WORLD_W / 2) * scale, y: ty + (WORLD_H / 2) * scale };
+  const earthCentre = { x: pin.w / 2, y: centreY };
+  const introChrome = reduced ? 0 : clamp01(1 - pos / 0.55);
+  const cardIn = reduced ? 1 : clamp01((pos - 0.55) / 0.45);
 
   return (
     <section
@@ -597,17 +584,17 @@ export default function EarthJourney() {
                 className="ej-arc"
                 viewBox={`0 0 ${WORLD_W} ${WORLD_H}`}
                 aria-hidden="true"
-                style={{ opacity: (1 - dive) * clamp01(build * 1.6) }}
+                style={{ opacity: (1 - dive) * clamp01(build * 1.6) * (reduced ? 1 : clamp01((pos - 0.8) / 0.7)) }}
               >
                 {/* visited trail, faint rose under the black dotted arc */}
                 <path
-                  d={ARC_PATH}
+                  d={arcPath}
                   className="ej-arc-trail"
                   pathLength={100}
                   strokeDasharray={`${arc * 100} 100`}
                 />
-                <path d={ARC_PATH} className="ej-arc-line" />
-                {ARC_SQUARES.map((sq, i) => (
+                <path d={arcPath} className="ej-arc-line" />
+                {arcSquares.filter((sq) => sq.z > 0.03).map((sq, i) => (
                   <rect
                     key={i}
                     x={sq.x - 2.6}
@@ -629,6 +616,7 @@ export default function EarthJourney() {
               </svg>
               {ATLAS.map((s, i) => {
                 const nudge = MARKER_NUDGE[i] ?? { dx: 0, dy: 0 };
+                const mq = project(s.lon, s.lat, cam.lon, cam.lat);
                 const isActive = i === activeStop;
                 const isVisited = reduced || STOP_STEP[i] <= Math.floor(maxPosRef.current);
                 const state = isActive
@@ -644,9 +632,10 @@ export default function EarthJourney() {
                     type="button"
                     className={`ej-marker ${state}`}
                     style={{
-                      left: `calc(${s.x}% + ${nudge.dx}px)`,
-                      top: `calc(${s.y}% + ${nudge.dy}px)`,
-                      opacity: (1 - dive) * clamp01(build * 1.8),
+                      left: mq.x + nudge.dx,
+                      top: mq.y + nudge.dy,
+                      opacity: mq.z <= 0.03 ? 0 : (1 - dive) * clamp01(build * 1.8) * (reduced ? 1 : clamp01((pos - 0.8) / 0.7)),
+                      pointerEvents: mq.z <= 0.03 ? 'none' : 'auto',
                       zIndex: isActive ? 5 : i === hover ? 4 : 2,
                     }}
                     aria-label={`${s.model} by ${s.maker}, made in ${s.place}, ${s.country}. Fly to this stop.`}
@@ -676,7 +665,7 @@ export default function EarthJourney() {
               style={{
                 left: earthCentre.x,
                 top: earthCentre.y,
-                width: WORLD_W * scale * 1.14,
+                width: 2 * DISC_R * scale * 1.22,
                 opacity: orbit,
               }}
             >
@@ -708,7 +697,7 @@ export default function EarthJourney() {
           </div>
 
           {/* Intro headline */}
-          <div className="ej-bigtitle" aria-hidden="true" style={{ opacity: reduced ? 0 : clamp01(1 - pos / 0.75) }}>
+          <div className="ej-placepill" aria-hidden="true" style={{ opacity: introChrome, top: centreY + DISC_R * scale + 24 }}>
             <span>EARTH</span>
             <small>SCROLL ↓</small>
           </div>
@@ -721,9 +710,11 @@ export default function EarthJourney() {
             style={{ opacity: activeStep < 2 && !reduced ? 1 : 0, pointerEvents: activeStep < 2 && !reduced ? 'auto' : 'none' }}
             tabIndex={activeStep < 2 && !reduced ? 0 : -1}
           >
-            Skip intro
+            SKIP INTRO ↓
           </button>
-          <div className="ej-wordmark" aria-hidden="true">METERLINE — EARTH JOURNEY</div>
+          <button type="button" className="ej-sound" aria-label="Sound" style={{ opacity: introChrome, pointerEvents: introChrome > 0.4 ? 'auto' : 'none' }} tabIndex={introChrome > 0.4 ? 0 : -1}>
+            <span /><span /><span /><span />
+          </button>
           <button
             type="button"
             className="ej-next"
@@ -739,7 +730,7 @@ export default function EarthJourney() {
               <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-          <div className="ej-readout" aria-live="polite">
+          <div className="ej-readout" aria-live="polite" style={{ opacity: cardIn }}>
             STEP {String(activeStep + 1).padStart(2, '0')}/{TOTAL_STEPS} · {readout}
           </div>
 
@@ -747,7 +738,7 @@ export default function EarthJourney() {
           <article
             className="ej-card"
             aria-live="polite"
-            style={{ opacity: 1 - inside, pointerEvents: inside > 0.4 ? 'none' : 'auto' }}
+            style={{ opacity: cardIn * (1 - inside), pointerEvents: inside > 0.4 || cardIn < 0.4 ? 'none' : 'auto' }}
           >
             <p className="ej-card-eyebrow">{card.eyebrow}</p>
             <h2 className="ej-card-title">{card.title}</h2>
@@ -841,10 +832,18 @@ const CSS = `
   --ej-serif:'Cormorant Garamond',Georgia,serif;
   --ej-mono:'Space Mono',ui-monospace,monospace;
   position:relative; overflow-x:clip; color:var(--ej-cream);
-  background:linear-gradient(180deg,#660024 0%,#5c0020 45%,#4a001a 100%);
+  background:
+    radial-gradient(120% 90% at 50% 42%, rgba(193,18,47,.30), transparent 55%),
+    radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(43,0,18,.58) 100%),
+    linear-gradient(rgba(246,234,211,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246,234,211,.04) 1px, transparent 1px),
+    linear-gradient(180deg,#660024 0%,#5c0020 55%,#4a001a 100%);
+  background-size:auto,auto,34px 34px,34px 34px,auto;
   font-family:var(--ej-mono);
 }
 .ej-scroll{height:320vh; position:relative}
+.ej-root button{margin:0}
+.ej-sound,.ej-next{padding:0}
 .ej-pin{position:sticky; top:0; height:100svh; overflow:hidden}
 .ej-stage{position:absolute; inset:0}
 .ej-world{
@@ -895,7 +894,7 @@ const CSS = `
 @keyframes ej-ping{0%{opacity:.85; transform:translate(-50%,-50%) scale(.45)}100%{opacity:0; transform:translate(-50%,-50%) scale(1.5)}}
 
 /* Orbit rings */
-.ej-orbit{position:absolute; aspect-ratio:2.35; transform:translate(-50%,-50%); pointer-events:none}
+.ej-orbit{position:absolute; aspect-ratio:2.6; transform:translate(-50%,-50%); pointer-events:none}
 .ej-ring{position:absolute; inset:0; border-radius:50%; border:2px dotted #000}
 .ej-ring-a{transform:rotate(-9deg)}
 .ej-ring-b{transform:rotate(14deg) scale(.82); opacity:.65}
@@ -917,33 +916,37 @@ const CSS = `
 .ej-layer-core{inset:35%; border-color:rgba(224,69,95,.75); background:radial-gradient(circle,rgba(193,18,47,.5),rgba(92,0,32,.1) 70%)}
 
 /* Chrome */
-.ej-bigtitle{
-  position:absolute; left:clamp(18px,5vw,64px); top:14svh; pointer-events:none;
-  display:flex; flex-direction:column; gap:6px;
+.ej-placepill{
+  position:absolute; left:50%; transform:translateX(-50%); z-index:8; pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  padding:10px 26px 9px; border-radius:20px; max-width:calc(100vw - 32px);
+  background:rgba(64,0,23,.54); border:1px solid rgba(246,234,211,.42);
+  backdrop-filter:blur(14px); box-shadow:0 14px 36px rgba(20,2,8,.4);
 }
-.ej-bigtitle span{
-  font-family:var(--ej-serif); font-weight:600; line-height:.9;
-  font-size:clamp(64px,13vw,168px); letter-spacing:.04em; color:var(--ej-cream);
-  text-shadow:0 6px 40px rgba(20,2,8,.5);
+.ej-placepill span{font-size:11px; font-weight:700; letter-spacing:.28em; color:var(--ej-cream); margin-right:-.28em}
+.ej-placepill small{font-size:9px; letter-spacing:.24em; color:rgba(246,234,211,.72); margin-right:-.24em}
+.ej-sound{
+  position:absolute; right:16px; top:18px; z-index:8; width:44px; height:44px;
+  border-radius:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:3px;
+  background:rgba(64,0,23,.42); border:1px solid rgba(246,234,211,.45); backdrop-filter:blur(12px);
+  transition:opacity .3s;
 }
-.ej-bigtitle small{font-size:12px; letter-spacing:.42em; color:var(--ej-peach)}
+.ej-sound span{display:block; width:3px; border-radius:2px; background:var(--ej-cream)}
+.ej-sound span:nth-child(1){height:7px}.ej-sound span:nth-child(2){height:13px}
+.ej-sound span:nth-child(3){height:9px}.ej-sound span:nth-child(4){height:15px}
 .ej-skip{
-  position:absolute; left:clamp(14px,3vw,32px); top:clamp(14px,3svh,28px); z-index:8;
-  min-height:44px; padding:10px 20px; border-radius:999px; cursor:pointer;
-  font-family:var(--ej-mono); font-size:12px; letter-spacing:.12em;
-  color:var(--ej-cream); background:rgba(246,234,211,.12);
+  position:absolute; left:12px; top:14px; z-index:8;
+  min-height:44px; padding:10px 16px; border-radius:999px; cursor:pointer;
+  font-family:var(--ej-mono); font-size:10px; font-weight:700; letter-spacing:.24em;
+  color:rgba(246,234,211,.85); background:rgba(64,0,23,.42);
   border:1px solid rgba(246,234,211,.45); backdrop-filter:blur(10px);
   transition:opacity .3s, background .25s, color .25s;
 }
 .ej-skip:hover{background:var(--ej-soft); color:var(--ej-ink)}
 .ej-skip:focus-visible,.ej-next:focus-visible,.ej-cta:focus-visible{outline:2px solid var(--ej-cream); outline-offset:3px}
-.ej-wordmark{
-  position:absolute; right:clamp(14px,3vw,32px); top:clamp(20px,3.6svh,36px); z-index:8;
-  font-size:10px; letter-spacing:.3em; color:rgba(246,234,211,.75); pointer-events:none;
-}
 .ej-next{
-  position:absolute; right:clamp(10px,2.5vw,28px); top:50%; transform:translateY(-50%); z-index:8;
-  width:52px; height:52px; border-radius:50%; cursor:pointer;
+  position:absolute; right:16px; bottom:calc(106px + env(safe-area-inset-bottom)); z-index:8;
+  width:46px; height:46px; border-radius:16px; cursor:pointer;
   display:grid; place-items:center; color:var(--ej-cream);
   background:rgba(246,234,211,.12); border:1px solid rgba(246,234,211,.45);
   backdrop-filter:blur(10px); transition:opacity .3s, background .25s, color .25s;
@@ -972,7 +975,7 @@ const CSS = `
   margin:0; font-family:var(--ej-serif); font-weight:600; line-height:1.02;
   font-size:clamp(34px,4.6vw,52px); color:var(--ej-soft);
 }
-.ej-card-sub{margin:10px 0 0; font-size:13px; line-height:1.55; color:rgba(246,234,211,.92)}
+.ej-card-sub{margin:10px 0 0; font-size:13px; line-height:1.55; color:rgba(246,234,211,.92); overflow-wrap:break-word}
 .ej-card-also{
   display:inline-block; margin:14px 0 0; padding:6px 12px; border-radius:999px;
   font-size:10px; letter-spacing:.14em; color:var(--ej-ink); background:var(--ej-peach);
@@ -1072,11 +1075,9 @@ const CSS = `
 
 /* Phone */
 @media (max-width:640px){
-  .ej-card{left:14px; right:14px; bottom:70px; width:auto; padding:20px 24px}
+  .ej-card{left:14px; right:14px; bottom:170px; width:auto; padding:20px 24px}
   .ej-card-title{font-size:32px}
-  .ej-bigtitle{top:11svh}
-  .ej-wordmark{display:none}
-  .ej-next{top:auto; bottom:150px; transform:none}
+  .ej-readout{display:none}
   .ej-atlas-grid{grid-template-columns:1fr 1fr; gap:10px}
   .ej-atlas-card{padding:16px 18px}
   .ej-atlas-model{font-size:21px}
@@ -1089,7 +1090,7 @@ const CSS = `
 .ej-reduced .ej-stage{position:relative; height:min(62vw,68svh); min-height:300px}
 .ej-reduced .ej-card{position:relative; right:auto; bottom:auto; margin:18px auto 0}
 .ej-reduced .ej-inside{position:relative; margin-top:28px; border-radius:clamp(34px,5vw,52px)}
-.ej-reduced .ej-skip,.ej-reduced .ej-next,.ej-reduced .ej-bigtitle{display:none}
+.ej-reduced .ej-skip,.ej-reduced .ej-next,.ej-reduced .ej-placepill,.ej-reduced .ej-sound{display:none}
 .ej-reduced .ej-readout{position:relative; left:auto; bottom:auto; display:inline-block; margin:16px 0 0 clamp(14px,3vw,32px)}
 @media (prefers-reduced-motion:reduce){
   .ej-marker.is-active .ej-marker-dot,.ej-marker.is-active .ej-marker-ring{animation:none}

@@ -14,7 +14,7 @@ Do not submit before those are genuinely complete.
   spend across five levers (downgrade, routing, caching, batch,
   committed-use) with deterministic, auditable maths and a public
   shareable report. Default example $900/mo → $37/mo, $10,350/yr saved.
-- Stack: Next.js 15.5.31, React 19.1.10, TypeScript, Three.js, Zod,
+- Stack: Next.js 15.5.31, React 19.1.10, TypeScript, canvas pixel-Earth, Zod,
   Vitest (30 tests), Vercel Hobby (free).
 - Docs in repo: README, ARCHITECTURE, API, GTM, UNIT_ECONOMICS, METRICS,
   BUILD_LOG, RETRO, CUSTOMER_CONVERSATIONS, TESTS, SECURITY.
