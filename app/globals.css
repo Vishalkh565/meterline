@@ -401,3 +401,5 @@ input,select,textarea{background:#f8eed9;border-radius:22px}
 @media(prefers-reduced-transparency:reduce){.card,.sitehead{background:#f6ead3}.sitehead{background:#5c0020}}
 /* perf: skip offscreen section rendering */
 main section.card{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+.logo img{height:34px;width:auto;display:block}

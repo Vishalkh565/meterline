@@ -17,3 +17,5 @@ Built: ported Vishal's approved final Meterline Preview design live — burgundy
 ## 2026-12-25 to 2026-12-26
 
 Planned, not yet done: one genuine commit per day (customer conversation write-ups as they happen, performance work toward mobile Lighthouse ≥85, final polish), then submit the Credex form on 26 Dec, ahead of the 27 Dec deadline. Entries added on the day, not backdated.
+
+- 24 Dec 2026: Official logo adopted (burgundy pixel globe + METERline on cream) — header/footer, favicon/app icon, OG image, README.

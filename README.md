@@ -1,3 +1,5 @@
+<p align="center"><img src="public/logo.png" alt="Meterline" width="420"></p>
+
 # Meterline — LLM Cost Optimizer
 
 **Live:** https://meterline-umber.vercel.app
