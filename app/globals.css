@@ -397,3 +397,5 @@ input,select,textarea{background:#f8eed9;border-radius:22px}
 .savepill span{color:#a41226}
 @media(max-width:640px){.count-grid{grid-template-columns:1fr 1fr}.card{border-radius:36px}.seq-tag{display:none}.savepill{left:16px;right:16px;transform:none;justify-content:center}.savepill:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-transparency:reduce){.card,.sitehead{background:#f6ead3}.sitehead{background:#5c0020}}
+/* perf: skip offscreen section rendering */
+main section.card{content-visibility:auto;contain-intrinsic-size:auto 900px}
