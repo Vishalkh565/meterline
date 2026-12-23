@@ -10,6 +10,10 @@ Built: full Meterline MVP — Next.js + TypeScript, deterministic cost engine (6
 
 Built: architectural editorial redesign committed; security scan of repo and live site (found outdated Next/React line, live site behind local security fix); four engine edge-case tests added, suite now 22 passing; GTM, unit economics and metrics expanded to brief length; README and retro completed; framework upgraded to Next 15.5.31 / React 19.1.10; public GitHub repo created, CI verified; screenshots added; security fix deployed live. Learned: untested clamping is where inflated savings hide, and a version can look current while sitting in an advisory-heavy line. Later 23 Dec: full responsive pass (320px phone to 1920px desktop, iPad portrait/landscape, phone landscape) with tap targets and hero sizing fixed; deterministic local plain-English parser so intake works with no API key (28 tests); API.md added; share page styled; copy-link/mailto email fallback; Three.js deferred further and lightened on phones for Lighthouse. Blocked: 3 real customer conversations (author-only), commit days 24–26 Dec still to come.
 
-## 2026-12-24 to 2026-12-26
+## 2026-12-24
+
+Built: ported Vishal's approved final Meterline Preview design live — burgundy field, cream curved cards, Cormorant/Space Mono, pixel-Earth journey (25 steps, 20 model stops, travel line, dive inside), Model Atlas, countdown, lever sequence, presets, lever toggles, all-currency selector, 12-month forecast, 18-model catalogue, CSV export, sticky savings pill, Before/After slider, pixel-burst, Your-numbers card. Engine gained lever-toggle support with tests. Commit day 3 of 5. Blocked: 3 real customer conversations (author-only), commit days 25–26 Dec still to come.
+
+## 2026-12-25 to 2026-12-26
 
 Planned, not yet done: one genuine commit per day (customer conversation write-ups as they happen, performance work toward mobile Lighthouse ≥85, final polish), then submit the Credex form on 26 Dec, ahead of the 27 Dec deadline. Entries added on the day, not backdated.

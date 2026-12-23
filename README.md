@@ -50,7 +50,7 @@ Never commit real keys; `.env*` is gitignored.
 3. **Levers in fixed order** — downgrade, route, cache, batch, committed-use, each on remaining spend. Prevents double-counted savings.
 4. **Routing 70% of easy requests** — safety margin over maximum theoretical saving; the report should not over-promise.
 5. **Stateless share links** — the workload is encoded in the report URL and schema-validated on read, so links work across serverless instances with no database; email/company never included. Durable leads/rate limits would move to Postgres + Redis at scale. See `SECURITY.md`, `ARCHITECTURE.md`.
-6. **Design** — off-white cream / blood-burgundy editorial theme, lazy-loaded Three.js pinned scroll flight, glassy dashboard, DPR-capped, paused offscreen, static under reduced motion.
+6. **Design** — final preview design ported live 24 Dec 2026: deep burgundy field (#5c0020), off-white cream curved cards (no pure white), Cormorant Garamond + Space Mono, canvas pixel-Earth scroll journey (25 steps, 20 model stops where they were made, black travel line, night side, north pole, dive inside Earth), Model Atlas, presets, lever toggles, all-currency selector, 12-month forecast, 18-model catalogue, CSV export, sticky savings pill, Before/After slider, pixel-burst, shareable Your-numbers card.
 
 ## Security
 

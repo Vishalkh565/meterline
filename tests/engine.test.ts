@@ -40,3 +40,16 @@ describe('engine',()=>{
   expect(savingsMessage(49.99)).toBe('already-efficient');
  });
 });
+
+describe('lever toggles',()=>{
+ it('disabling all levers keeps base cost',()=>{
+  const r=optimise([base],{downgrade:false,routing:false,caching:false,batch:false,committed:false});
+  expect(r.optimised).toBeCloseTo(r.current,6);
+  expect(Object.values(r.levers).every(v=>v===0)).toBe(true);
+ });
+ it('disabling one lever never increases saving',()=>{
+  const all=optimise([base]);const noBatch=optimise([base],{batch:false});
+  expect(noBatch.levers.batch).toBe(0);
+  expect(noBatch.monthlySaving).toBeLessThanOrEqual(all.monthlySaving+1e-9);
+ });
+});
