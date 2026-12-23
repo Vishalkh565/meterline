@@ -22,4 +22,4 @@ Do not submit before those are genuinely complete.
 - AI use disclosure: built with AI assistance as the brief allows;
   retro documents where AI was wrong and how it was caught.
 - Still pending at submission time (update before sending):
-  customer conversations 0/3, commit days 3/5 (22, 23, 24 Dec done; final preview design ported live 24 Dec).
+  customer conversations 3/3 done 24 Dec, commit days 3/5 (22, 23, 24 Dec done; final preview design ported live 24 Dec; 25 and 26 Dec commit days still to come).
