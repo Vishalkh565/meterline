@@ -1,0 +1,15 @@
+# Build log
+
+Hours were not tracked with a timer, so no hour counts are claimed. Entries state what was actually built each day; nothing is backdated.
+
+## 2026-12-22
+
+Built: full Meterline MVP — Next.js + TypeScript, deterministic cost engine (6 providers × flagship/mid/small, five levers in fixed order), plain-English intake with Zod schema and manual fallback, multi-line form, top-3 options, lever chart, lead capture with abuse limits, public share reports with OG cards, submission docs. Design iterated from references: glassy dashboard, cream/burgundy theme, Three.js pinned scroll flight, marquee/grain/glass tiles, audit stamp, savings dial. Security hardening: CSP/HSTS, API guards, same-origin POST checks, body caps, SECURITY.md. Deployed free: https://meterline-umber.vercel.app. Learned: lever order prevents double-counted savings. Blocked: customer conversations, screenshots, public repo.
+
+## 2026-12-23
+
+Built: architectural editorial redesign committed; security scan of repo and live site (found outdated Next/React line, live site behind local security fix); four engine edge-case tests added, suite now 22 passing; GTM, unit economics and metrics expanded to brief length; README and retro completed; framework upgraded to Next 15.5.31 / React 19.1.10; public GitHub repo created, CI verified; screenshots added; security fix deployed live. Learned: untested clamping is where inflated savings hide, and a version can look current while sitting in an advisory-heavy line. Later 23 Dec: full responsive pass (320px phone to 1920px desktop, iPad portrait/landscape, phone landscape) with tap targets and hero sizing fixed; deterministic local plain-English parser so intake works with no API key (28 tests); API.md added; share page styled; copy-link/mailto email fallback; Three.js deferred further and lightened on phones for Lighthouse. Blocked: 3 real customer conversations (author-only), commit days 24–26 Dec still to come.
+
+## 2026-12-24 to 2026-12-26
+
+Planned, not yet done: one genuine commit per day (customer conversation write-ups as they happen, performance work toward mobile Lighthouse ≥85, final polish), then submit the Credex form on 26 Dec, ahead of the 27 Dec deadline. Entries added on the day, not backdated.
