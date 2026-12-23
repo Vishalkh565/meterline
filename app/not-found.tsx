@@ -1,0 +1,1 @@
+export default function NotFound(){return<main className="wrap"><section className="card"><p className="eyebrow">404</p><h1>Page not found</h1><p>That page does not exist, or the report link has expired.</p><p><a href="/">← Run my numbers on Meterline</a></p></section></main>}
