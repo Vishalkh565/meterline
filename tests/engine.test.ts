@@ -1,0 +1,42 @@
+import {describe,it,expect} from 'vitest';import {candidates,optimise,optimiseLine,savingsMessage,Line} from '@/lib/engine';import {intakeSchema} from '@/lib/schema';import {MODELS} from '@/lib/models';
+const base:Line={modelId:'claude-sonnet-4',requests:100000,inputTokens:1500,outputTokens:300,taskType:'chat',quality:'mid',prefixShare:.4,waitShare:.3,easyShare:.4};
+describe('engine',()=>{
+ it('six providers x3 tiers',()=>{expect(new Set(MODELS.map(m=>m.provider)).size).toBe(6);expect(MODELS.length).toBe(18)});
+ it('base cost',()=>{expect(optimiseLine(base).base).toBeCloseTo(900)});
+ it('optimised below base',()=>{expect(optimiseLine(base).optimised).toBeLessThan(900)});
+ it('levers sum equals saving, no double count',()=>{const r=optimiseLine(base);const sum=Object.values(r.levers).reduce((a,b)=>a+b,0);expect(sum).toBeCloseTo(r.base-r.optimised,6)});
+ it('zero requests zero cost',()=>{expect(optimise([{...base,requests:0}]).current).toBe(0)});
+ it('caching only with prefix',()=>{expect(optimiseLine({...base,prefixShare:0}).levers.caching).toBe(0)});
+ it('batch only waitable',()=>{expect(optimiseLine({...base,waitShare:0}).levers.batch).toBe(0)});
+ it('annual = monthly x12',()=>{const r=optimise([base]);expect(r.annualSaving).toBeCloseTo(r.monthlySaving*12)});
+ it('savings message thresholds',()=>{expect(savingsMessage(1001)).toBe('promote-service');expect(savingsMessage(10)).toBe('already-efficient')});
+ it('intake schema valid',()=>{expect(intakeSchema.parse({lines:[base],inferred:['requests']}).lines.length).toBe(1)});
+ it('intake schema rejects bad share',()=>{expect(()=>intakeSchema.parse({lines:[{...base,prefixShare:2}]})).toThrow()});
+ it('candidates respect the required quality tier, cheapest first',()=>{
+  const flagship=candidates({...base,quality:'flagship'});
+  expect(flagship.every(m=>m.tier==='flagship')).toBe(true);
+  const costs=flagship.map(m=>optimiseLine({...base,modelId:m.id}).base);
+  expect(costs).toEqual([...costs].sort((a,b)=>a-b));
+ });
+ it('out-of-range shares are clamped, never inflating savings',()=>{
+  const over=optimiseLine({...base,easyShare:5,prefixShare:5,waitShare:5});
+  const atMax=optimiseLine({...base,easyShare:1,prefixShare:1,waitShare:1});
+  expect(over.optimised).toBeCloseTo(atMax.optimised,6);
+  expect(over.optimised).toBeGreaterThanOrEqual(0);
+  const under=optimiseLine({...base,easyShare:-1,prefixShare:-1,waitShare:-1});
+  const atZero=optimiseLine({...base,easyShare:0,prefixShare:0,waitShare:0});
+  expect(under.optimised).toBeCloseTo(atZero.optimised,6);
+ });
+ it('multi-line totals aggregate without double counting',()=>{
+  const second:Line={...base,modelId:'gpt-4.1',requests:50000,quality:'flagship'};
+  const r=optimise([base,second]);
+  expect(r.current).toBeCloseTo(optimiseLine(base).base+optimiseLine(second).base,6);
+  const leverSum=Object.values(r.levers).reduce((a,b)=>a+b,0);
+  expect(leverSum).toBeCloseTo(r.monthlySaving,6);
+ });
+ it('savings message boundaries are inclusive of self-serve',()=>{
+  expect(savingsMessage(1000)).toBe('self-serve');
+  expect(savingsMessage(50)).toBe('self-serve');
+  expect(savingsMessage(49.99)).toBe('already-efficient');
+ });
+});
