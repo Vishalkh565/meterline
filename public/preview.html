@@ -147,6 +147,7 @@
 <label>Role (optional)<input id="leadRole"></label>
 <label>Spend band<select id="leadBand"><option value="">Select</option><option>&lt;$500</option><option>$500–5k</option><option>$5k+</option></select></label>
 </div>
+<input id="leadWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0"><button id="emailBtn" type="button">Email me the report</button>
 <button id="downloadBtn" type="button">Download report</button>
 <button id="copyBtn" type="button" class="secondary">Copy summary</button>
 <button id="csvBtn" type="button" class="secondary">Download CSV</button>
@@ -199,5 +200,6 @@
 <script>if(innerWidth<820){var _raf=requestAnimationFrame,_last=0;requestAnimationFrame=function(cb){return _raf(function(t){if(t-_last<33){requestAnimationFrame(cb)}else{_last=t;cb(t)}})}}</script>
 <script defer src="/preview-0.js"></script>
 <script defer src="/preview-1.js"></script>
+<script src="/email.js" defer></script>
 </body>
 </html>
