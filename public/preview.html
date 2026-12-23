@@ -16,11 +16,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/preview.css">
 </head>
 <body>
-<header class="px-head" id="pxHead"><a class="px-logo" href="#flight" aria-label="Meterline home"><img src="/logo-light.png" alt="Meterline" width="1220" height="326"></a><a class="px-btn" href="#tool">Run numbers</a></header>
+<header class="px-head" id="pxHead"><a class="px-logo" href="#flight" aria-label="Meterline home"><img src="/logo-light.webp" alt="Meterline" width="1220" height="326"></a><a class="px-btn" href="#tool">Run numbers</a></header>
 <main>
 <section class="flight" id="flight" data-ch="1" aria-label="A scroll journey through twenty AI models, each popping up where it was made: the orbit of models, Redmond Phi, San Francisco GPT and Claude, Mountain View Gemini, Menlo Park Llama, Memphis Grok, Toronto Command, New York Hugging Face, the Atlantic night side, London DeepMind, Paris Mistral, Freiburg Flux, Munich Stable Diffusion, over the North Pole, Abu Dhabi Falcon, Bengaluru Sarvam, Beijing GLM, Hangzhou DeepSeek and Qwen, Shanghai MiniMax, Seongnam HyperCLOVA X, Tokyo Sakana, then inside to the Meterline website.">
  <div class="pin" id="flightPin">
@@ -189,14 +189,15 @@
 </section>
 
 </div>
-<footer class="bloomfoot"><div class="foot-word"><img src="/logo-light.png" alt="Meterline" width="1220" height="326"></div><p>One planet · Many minds · One bill</p><a class="px-btn" href="#tool">Run my numbers</a></footer>
+<footer class="bloomfoot"><div class="foot-word"><img src="/logo-light.webp" alt="Meterline" width="1220" height="326"></div><p>One planet · Many minds · One bill</p><a class="px-btn" href="#tool">Run my numbers</a></footer>
 </main>
 <div class="savings-pill" id="savingsPill">
 <button type="button" class="savings-pill-main" id="savingsPillMain" aria-label="Jump to your savings results"><span class="savings-pill-dot" aria-hidden="true"></span><span>You could save <span class="savings-pill-amount" id="savingsPillAmount">&ndash;</span>/year</span><span class="savings-pill-arrow" aria-hidden="true">&darr;</span></button>
 <button type="button" class="savings-pill-dismiss" id="savingsPillDismiss" aria-label="Dismiss savings pill">&times;</button>
 </div>
 <div class="pixel-burst" id="pixelBurst" aria-hidden="true"></div>
-<script src="/preview-0.js"></script>
-<script src="/preview-1.js"></script>
+<script>if(innerWidth<820){var _raf=requestAnimationFrame,_last=0;requestAnimationFrame=function(cb){return _raf(function(t){if(t-_last<33){requestAnimationFrame(cb)}else{_last=t;cb(t)}})}}</script>
+<script defer src="/preview-0.js"></script>
+<script defer src="/preview-1.js"></script>
 </body>
 </html>
