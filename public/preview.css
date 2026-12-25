@@ -2,3 +2,6 @@
 
 /* Official logo 24 Dec 2026 */
 .px-logo{display:inline-flex;align-items:center}.px-logo img{height:34px;width:auto;display:block}footer.bloomfoot .foot-word img{height:52px;width:auto;display:block;margin:0 auto}@media(max-width:640px){.px-logo img{height:27px}footer.bloomfoot .foot-word img{height:40px}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.foot-links{margin-top:18px;font-size:.85rem;letter-spacing:.08em}.foot-links a{color:#e8cfa4;text-decoration:none}.foot-links a:hover{text-decoration:underline}

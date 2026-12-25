@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#57101d">
+<link rel="canonical" href="https://meterline-umber.vercel.app/">
+<meta property="og:url" content="https://meterline-umber.vercel.app/">
+<meta property="og:type" content="website">
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Meterline · LLM Cost Optimizer</title>
@@ -22,6 +26,7 @@
 <body>
 <header class="px-head" id="pxHead"><a class="px-logo" href="#flight" aria-label="Meterline home"><img src="/logo-light.webp" alt="Meterline" width="1220" height="326"></a><a class="px-btn" href="#tool">Run numbers</a></header>
 <main>
+<h1 class="sr-only">Meterline — LLM cost optimizer</h1>
 <section class="flight" id="flight" data-ch="1" aria-label="A scroll journey through twenty AI models, each popping up where it was made: the orbit of models, Redmond Phi, San Francisco GPT and Claude, Mountain View Gemini, Menlo Park Llama, Memphis Grok, Toronto Command, New York Hugging Face, the Atlantic night side, London DeepMind, Paris Mistral, Freiburg Flux, Munich Stable Diffusion, over the North Pole, Abu Dhabi Falcon, Bengaluru Sarvam, Beijing GLM, Hangzhou DeepSeek and Qwen, Shanghai MiniMax, Seongnam HyperCLOVA X, Tokyo Sakana, then inside to the Meterline website.">
  <div class="pin" id="flightPin">
   <div class="flight-progress" aria-hidden="true"></div>
@@ -42,10 +47,10 @@
 <span class="chip">The countdown</span>
 <h2>Every month you wait, <span class="serif">the meter runs</span></h2>
 <div class="counttiles">
-<div class="counttile"><b data-count="900" data-prefix="$">$0</b><span>Example bill today / month</span></div>
-<div class="counttile"><b data-count="70" data-suffix="%">0%</b><span>Of easy traffic routed down</span></div>
-<div class="counttile"><b data-count="5">0</b><span>Savings levers, in order</span></div>
-<div class="counttile"><b data-count="18">0</b><span>Models compared, priced</span></div>
+<div class="counttile"><b data-count="900" data-prefix="$">$900</b><span>Example bill today / month</span></div>
+<div class="counttile"><b data-count="70" data-suffix="%">70%</b><span>Of easy traffic routed down</span></div>
+<div class="counttile"><b data-count="5">5</b><span>Savings levers, in order</span></div>
+<div class="counttile"><b data-count="18">18</b><span>Models compared, priced</span></div>
 </div>
 <p class="muted">The example: 100,000 chats a month on Claude Sonnet 4. Your numbers go in below.</p>
 </section>
@@ -179,9 +184,9 @@
 </section>
 
 <section id="faq" class="card reveal"><span class="chip">Questions</span><h2>Asked, <span class="serif">answered</span></h2>
-<details><summary>Is my data stored?</summary><p>Only if you save a report; public pages hide email/company. This preview keeps everything in your browser tab.</p></details>
-<details><summary>How accurate is this?</summary><p>Deterministic maths from published prices; verify in PRICING_SOURCES.md.</p></details>
-<details><summary>Does AI do the maths?</summary><p>No. AI only parses text; cost engine is code.</p></details>
+<details><summary>Is my data stored?</summary><p>Your workload stays in your browser unless you email yourself the report or share a report link. Public report pages never show your email or company.</p></details>
+<details><summary>How accurate is this?</summary><p>Deterministic maths from published provider prices — every model in the catalogue links to its pricing source so you can check it.</p></details>
+<details><summary>Does AI do the maths?</summary><p>No. The cost engine is plain deterministic code; text parsing only fills in the form fields for you to review.</p></details>
 <details><summary>What if AI is off?</summary><p>Manual form works fully.</p></details>
 <details><summary>Which providers?</summary><p>OpenAI, Anthropic, Google, Mistral, DeepSeek, Groq open-weight.</p></details>
 <details><summary>What do the example presets do?</summary><p>They fill the form with a typical workload — a support bot, a RAG assistant with a classification pass, a code copilot, or overnight batch summarisation — so you can see the ledger move before entering your own numbers. Every field stays editable.</p></details>
@@ -190,7 +195,7 @@
 </section>
 
 </div>
-<footer class="bloomfoot"><div class="foot-word"><img src="/logo-light.webp" alt="Meterline" width="1220" height="326"></div><p>One planet · Many minds · One bill</p><a class="px-btn" href="#tool">Run my numbers</a></footer>
+<footer class="bloomfoot"><div class="foot-word"><img src="/logo-light.webp" alt="Meterline" width="1220" height="326"></div><p>One planet · Many minds · One bill</p><a class="px-btn" href="#tool">Run my numbers</a><p class="foot-links"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="https://github.com/Vishalkh565/meterline" target="_blank" rel="noopener">GitHub</a></p></footer>
 </main>
 <div class="savings-pill" id="savingsPill">
 <button type="button" class="savings-pill-main" id="savingsPillMain" aria-label="Jump to your savings results"><span class="savings-pill-dot" aria-hidden="true"></span><span>You could save <span class="savings-pill-amount" id="savingsPillAmount">&ndash;</span>/year</span><span class="savings-pill-arrow" aria-hidden="true">&darr;</span></button>

@@ -25,7 +25,7 @@ Default example: **$900/month → $37/month optimised, $10,350/year saved**, wit
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 28 tests: engine + security + local parser
+npm test           # 34 tests: engine + security + local parser + model atlas
 npm run lint
 npm run type-check
 npm run build
