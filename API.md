@@ -48,11 +48,14 @@ Request: `{ "email": "...", "company": "...", "role": "...", "spendBand": "...",
 
 Response 200: `{ "ok": true, "stored": false, "emailed": false }`
 
-If `LEAD_WEBHOOK_URL` (public HTTPS, redirects not followed) is set,
-the lead is posted there (`stored`). If `RESEND_API_KEY` is set, the
-report link is emailed (`emailed`). With neither configured the UI
-says so honestly and offers copy-link plus a `mailto:` hand-off to the
-user's own email app — no fake "email sent" claim.
+Live email route: `EMAIL_WEBHOOK_URL` + `EMAIL_WEBHOOK_SECRET` post to the
+free Google Apps Script backend in `apps-script/` (redirects followed,
+because Apps Script redirects to its result page); the visitor gets the
+report email with the public `/r/[id]` link and the owner gets a copy.
+Alternatives: `LEAD_WEBHOOK_URL` (public HTTPS, redirects not followed)
+for lead storage, or `RESEND_API_KEY` / `RESEND_FROM` for email. With none
+configured the UI says email is not configured and offers Download report /
+Copy summary — no fake "email sent" claim.
 
 ## WorkloadLine
 

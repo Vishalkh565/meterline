@@ -11,7 +11,7 @@ Default example: **$900/month → $37/month optimised, $10,350/year saved**, wit
 
 ![Meterline home](https://meterline-umber.vercel.app/screenshots/home.png)
 
-![Meterline results](https://meterline-umber.vercel.app/screenshots/results.png)
+![Meterline intake](https://meterline-umber.vercel.app/screenshots/results.png)
 
 ## How it works
 
@@ -25,7 +25,7 @@ Default example: **$900/month → $37/month optimised, $10,350/year saved**, wit
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 34 tests: engine + security + local parser + model atlas
+npm test           # 37 tests: engine + security + local parser + model atlas + catalogue
 npm run lint
 npm run type-check
 npm run build
@@ -39,7 +39,8 @@ All optional locally; the calculator works with no keys. See `.env.example`.
 |---|---|
 | `OPENAI_API_KEY` | Optional LLM intake (server-only); local parser works without it |
 | `LLM_DAILY_CAP_USD` | Daily intake spend cap (default 5) |
-| `RESEND_API_KEY` | Report email |
+| `EMAIL_WEBHOOK_URL` / `EMAIL_WEBHOOK_SECRET` | Free Google Apps Script report-email backend (live) |
+| `RESEND_API_KEY` / `RESEND_FROM` | Alternative report email |
 | `LEAD_WEBHOOK_URL` | Lead captures (HTTPS, no redirects) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for share/OG links |
 

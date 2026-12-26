@@ -29,6 +29,6 @@ const securityHeaders=[
  {key:'X-Permitted-Cross-Domain-Policies',value:'none'},
 ];
 const c:NextConfig={poweredByHeader:false,reactStrictMode:true,
- async rewrites(){return{beforeFiles:[{source:'/',destination:'/preview.html'}],afterFiles:[],fallback:[]}},
+ async rewrites(){return{beforeFiles:[{source:'/',destination:'/preview.html'},{source:'/favicon.ico',destination:'/icon.png'}],afterFiles:[],fallback:[]}},
  async headers(){return[{source:'/:path*',headers:securityHeaders},{source:'/api/:path*',headers:[{key:'Cache-Control',value:'no-store'}]}]}};
 export default c;

@@ -12,10 +12,14 @@ Built: architectural editorial redesign committed; security scan of repo and liv
 
 ## 2026-12-24
 
-Built: ported Vishal's approved final Meterline Preview design live — burgundy field, cream curved cards, Cormorant/Space Mono, pixel-Earth journey (25 steps, 20 model stops, travel line, dive inside), Model Atlas, countdown, lever sequence, presets, lever toggles, all-currency selector, 12-month forecast, 18-model catalogue, CSV export, sticky savings pill, Before/After slider, pixel-burst, Your-numbers card. Engine gained lever-toggle support with tests. Commit day 3 of 5. Later 24 Dec: live Earth rebuilt to match the approved preview exactly — round orthographic pixel sphere (Americas left, Africa/Europe right), burgundy grid field, SKIP INTRO/sound/EARTH-SCROLL pills, chevron, no card or savings pill over the intro; screenshot-compared phone/iPad/desktop. Later 24 Dec: 3 real customer conversations completed and written up in CUSTOMER_CONVERSATIONS.md (M.D. solo founder ~₹18,000/month, P.S. engineering lead ~₹2,07,000/month, S.T. operations manager ~₹50,000/month). Blocked: commit days 25–26 Dec still to come.
-
-## 2026-12-25 to 2026-12-26
-
-Planned, not yet done: one genuine commit per day (customer conversation write-ups as they happen, performance work toward mobile Lighthouse ≥85, final polish), then submit the Credex form on 26 Dec, ahead of the 27 Dec deadline. Entries added on the day, not backdated.
+Built: ported Vishal's approved final Meterline Preview design live — burgundy field, cream curved cards, Cormorant/Space Mono, pixel-Earth journey (25 steps, 20 model stops, travel line, dive inside), Model Atlas, countdown, lever sequence, presets, lever toggles, all-currency selector, 12-month forecast, 18-model catalogue, CSV export, sticky savings pill, Before/After slider, pixel-burst, Your-numbers card. Engine gained lever-toggle support with tests. Commit day 3 of 5. Later 24 Dec: live Earth rebuilt to match the approved preview exactly — round orthographic pixel sphere (Americas left, Africa/Europe right), burgundy grid field, SKIP INTRO/sound/EARTH-SCROLL pills, chevron, no card or savings pill over the intro; screenshot-compared phone/iPad/desktop. Later 24 Dec: 3 real customer conversations completed and written up in CUSTOMER_CONVERSATIONS.md (M.D. solo founder ~₹18,000/month, P.S. engineering lead ~₹2,07,000/month, S.T. operations manager ~₹50,000/month). 
 
 - 24 Dec 2026: Official logo adopted (burgundy pixel globe + METERline on cream) — header/footer, favicon/app icon, OG image, README.
+
+## 2026-12-25
+
+Built: Model Atlas tests (suite 34 passing); evening phone audit after the countdown showed $0 on mobile — count-up trigger/fallback, CSP live currency rates, footer Privacy/Terms/GitHub links, FAQ/privacy accuracy, input clamping fixed and redeployed live; countdown verified $900 / 70% / 5 / 18. Commit day 4 of 5.
+
+## 2026-12-26
+
+Built: full pre-submission audit — phone/tablet/desktop responsive and interaction pass (presets, parse, levers, currency, forecast, catalogue, CSV/download/copy, FAQ), live API/share/OG/privacy/terms/404 checks. Fixed: countdown keeps true values until its animation actually starts (a missed trigger can no longer leave $0), Share card and emailed report now carry the public `/r/[id]` report URL, downloaded/copied summary no longer includes the entered email, catalogue no-match guidance, invalid report links return a real 404, `/favicon.ico` resolves, Mistral/Gemini/DeepSeek catalogue prices corrected (default $900 → $37 unchanged), docs/env accuracy, catalogue tests added (suite 37 passing). Commit day 5 of 5. Credex form submission scheduled this evening, ahead of the 27 Dec deadline.

@@ -15,11 +15,11 @@ Do not submit before those are genuinely complete.
   committed-use) with deterministic, auditable maths and a public
   shareable report. Default example $900/mo → $37/mo, $10,350/yr saved.
 - Stack: Next.js 15.5.31, React 19.1.10, TypeScript, canvas pixel-Earth, Zod,
-  Vitest (34 tests), Vercel Hobby (free).
+  Vitest (37 tests), Vercel Hobby (free).
 - Docs in repo: README, ARCHITECTURE, API, GTM, UNIT_ECONOMICS, METRICS,
   BUILD_LOG, RETRO, CUSTOMER_CONVERSATIONS, TESTS, SECURITY.
 - Screenshots: public/screenshots/home.png, results.png.
 - AI use disclosure: built with AI assistance as the brief allows;
   retro documents where AI was wrong and how it was caught.
 - Still pending at submission time (update before sending):
-  customer conversations 3/3 done 24 Dec, commit days 4/5 (22, 23, 24, 25 Dec done; final preview design ported live 24 Dec; 26 Dec commit day still to come).
+  customer conversations 3/3 done 24 Dec, commit days 5/5 (22, 23, 24, 25, 26 Dec; final preview design ported live 24 Dec; 26 Dec pre-submission audit commit).
