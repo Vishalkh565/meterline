@@ -5,4 +5,4 @@ tests/security.test.ts — 9 tests: forwarded-IP parsing, same-origin POST check
 tests/parse.test.ts — 4 tests: local plain-English parser (placeholder example, model/volume/shares, per-day conversion marked inferred, schema-valid output with guesses marked).
 tests/atlas.test.ts — 4 tests: Model Atlas has 20 unique stops, every stop names its model/maker/place/country, coordinates are valid latitude/longitude, and each pin's map x/y matches the equirectangular projection of its lat/lon so pins cannot drift from the places they label.
 tests/models.test.ts — 3 tests: catalogue has 18 models (6 providers x flagship/mid/small), unique ids, positive prices with cache-read never above input, batch multipliers in range, https pricing sources, and the default Sonnet example inputs still give exactly $900/month.
-Total: 37 tests, all passing as of 2026-12-26.
+Total: 43 tests, all passing as of 2026-12-26.

@@ -19,7 +19,7 @@ AI was used heavily, as the brief allows: code generation, design iterations fro
 ## 5. Self-rating (1–10)
 
 - **Product usefulness: 7.** Dramatic, auditable default saving and a shareable report; real value depends on fresh price data; 3 customer conversations completed 24 Dec confirmed spend is often untracked and one-model defaults persist.
-- **Engineering quality: 7.** Deterministic engine, 37 passing tests, strict schemas, security headers; docked for per-instance storage and rate limiting.
+- **Engineering quality: 7.** Deterministic engine, 43 passing tests, strict schemas, security headers; docked for per-instance storage and rate limiting.
 - **Design: 8.** Distinctive cream/burgundy system and scroll flight iterated against references; local mobile Lighthouse Performance 92 (24 Dec, local build; PageSpeed Insights quota prevented a live PSI run) is solid, with the intro canvas the main cost.
 - **Speed: 9.** Working, deployed, tested app in two days, daily commits after.
 - **Honesty: 9.** No invented customers, metrics or hours; gaps labelled as gaps. One point off because docs finished later than code.

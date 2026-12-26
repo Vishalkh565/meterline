@@ -9,4 +9,4 @@ export function rateLimit(ip:string,limit=20,bucket='api'){const now=Date.now();
  if(hits.size>5000){for(const[k,v]of hits)if(now>v.reset)hits.delete(k)}
  const h=hits.get(key);if(!h||now>h.reset){hits.set(key,{n:1,reset:now+60000});return true}h.n++;return h.n<=limit}
 let spent=0;let day='';
-export function llmCapOk(est=0.01){const today=new Date().toISOString().slice(0,10);if(day!==today){day=today;spent=0}const cap=Number(process.env.LLM_DAILY_CAP_USD||5);if(spent+est>cap)return false;spent+=est;return true}
+export function llmCapOk(est=0.01){const today=new Date().toISOString().slice(0,10);if(day!==today){day=today;spent=0}const rawCap=Number(process.env.LLM_DAILY_CAP_USD||5);const cap=Number.isFinite(rawCap)&&rawCap>=0?rawCap:5;if(spent+est>cap)return false;spent+=est;return true}

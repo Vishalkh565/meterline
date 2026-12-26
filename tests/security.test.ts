@@ -21,3 +21,10 @@ describe('stateless share token',()=>{
  it('round-trips and recomputes the default saving',()=>{const r=decodeReport(encodeReport([line]));expect(r?.result.current).toBeCloseTo(900);expect(Math.round(r!.result.annualSaving)).toBe(10350)});
  it('rejects tampered tokens',()=>{expect(decodeReport('AAAA'+encodeReport([line]).slice(4))).toBeUndefined();expect(decodeReport('not-a-token!!')).toBeUndefined()});
 });
+
+describe('safeHttpsUrl deep-audit regressions',()=>{
+ it('blocks ipv6 private and localhost suffixes',()=>{
+  for(const u of ['https://[::]/','https://[::ffff:7f00:1]/','https://[fe80::1]/','https://[fd00:ec2::254]/','https://0.0.0.0/','https://sub.localhost/'])
+   expect(safeHttpsUrl(u)).toBeNull();
+ });
+});

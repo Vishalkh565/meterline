@@ -53,3 +53,26 @@ describe('lever toggles',()=>{
   expect(noBatch.monthlySaving).toBeLessThanOrEqual(all.monthlySaving+1e-9);
  });
 });
+
+describe('deep-audit regressions',()=>{
+ it('never claims saving when current model is below required quality',()=>{
+  const r=optimiseLine({...base,modelId:'llama-3.1-8b-groq',quality:'mid'});
+  expect(r.optimised).toBeLessThanOrEqual(r.base+1e-9);
+  const sum=Object.values(r.levers).reduce((a,b)=>a+b,0);
+  expect(sum).toBeCloseTo(r.base-r.optimised,6);
+  expect(r.reason).not.toMatch(/lower cost than Llama 3.1 8B/);
+ });
+ it('lever sum invariant across all models and qualities',()=>{
+  for(const m of MODELS)for(const quality of ['flagship','mid','small'] as const){
+   const r=optimiseLine({...base,modelId:m.id,quality,prefixShare:1,waitShare:1,easyShare:1});
+   const sum=Object.values(r.levers).reduce((a,b)=>a+b,0);
+   expect(Math.abs(sum-(r.base-r.optimised))).toBeLessThan(Math.max(1e-6,r.base*1e-9));
+   expect(r.optimised).toBeLessThanOrEqual(r.base+1e-9);
+  }
+ });
+ it('top3 wording only first is cheapest',()=>{
+  const r=optimiseLine(base);
+  expect(r.top3[0].tradeoff).toMatch(/Cheapest/);
+  expect(r.top3[1].tradeoff).not.toMatch(/Cheapest/);
+ });
+});

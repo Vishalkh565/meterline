@@ -5,3 +5,13 @@
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .foot-links{margin-top:18px;font-size:.85rem;letter-spacing:.08em}.foot-links a{color:#e8cfa4;text-decoration:none}.foot-links a:hover{text-decoration:underline}
+
+/* deep-audit fixes 26 Dec */
+:focus-visible{outline:3px solid #f6ead3!important;outline-offset:2px;box-shadow:0 0 0 5px #a41226}
+.ba-amount{white-space:normal;overflow-wrap:anywhere;text-align:right}
+.share-card>div{min-width:0;overflow-wrap:anywhere}
+.savings-pill-main{white-space:normal}
+.model-price small{display:block!important}
+.px-hint{opacity:.85!important}.px-coords{opacity:.9!important}
+.lever.off{opacity:.75}.toggle[aria-pressed="false"]{opacity:.8}
+@media(max-height:480px){.px-skip,.px-sound,.pixel-next{bottom:64px}.px-coords{bottom:70px}}

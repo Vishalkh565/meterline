@@ -25,7 +25,7 @@ Default example: **$900/month → $37/month optimised, $10,350/year saved**, wit
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 37 tests: engine + security + local parser + model atlas + catalogue
+npm test           # 43 tests: engine + security + local parser + model atlas + catalogue
 npm run lint
 npm run type-check
 npm run build
@@ -61,6 +61,6 @@ Strict CSP/HSTS, same-origin POST checks, streamed body caps, strict Zod schemas
 
 ## Docs
 
-`ARCHITECTURE.md` · `API.md` · `GTM.md` · `UNIT_ECONOMICS.md` · `METRICS.md` · `BUILD_LOG.md` · `RETRO.md` · `CUSTOMER_CONVERSATIONS.md` · `TESTS.md` · `SECURITY.md` · `DEPLOY.md` · `PRICING_SOURCES.md`
+`ARCHITECTURE.md` · `API.md` · `GTM.md` · `UNIT_ECONOMICS.md` · `METRICS.md` · `BUILD_LOG.md` · `RETRO.md` · `CUSTOMER_CONVERSATIONS.md` · `TESTS.md` · `SECURITY.md` · `DEPLOY.md` · `PRICING_SOURCES.md` · `MODEL_TIERS.md` · `LANDING_COPY.md` · `PROMPTS.md`
 
 Deployed free on Vercel Hobby. Built with AI assistance as the brief allows; every number and claim here is from the actual app.

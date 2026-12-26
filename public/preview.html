@@ -21,7 +21,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Meterline — LLM cost optimizer"><meta name="twitter:title" content="Meterline · LLM Cost Optimizer"><meta name="twitter:description" content="Cut LLM spend without cutting quality."><meta name="twitter:image:alt" content="Meterline — LLM cost optimizer">
 <link rel="stylesheet" href="/preview.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.px-head{transform:none!important;opacity:1!important;pointer-events:auto!important}</style></noscript>
 </head>
 <body>
 <header class="px-head" id="pxHead"><a class="px-logo" href="#flight" aria-label="Meterline home"><img src="/logo-light.webp" alt="Meterline" width="1220" height="326"></a><a class="px-btn" href="#tool">Run numbers</a></header>
@@ -147,12 +150,12 @@
 
 <section class="card reveal"><span class="chip">Orbit 03 · The receipt</span><h2>Keep the <span class="serif">receipt</span></h2>
 <div class="grid">
-<label>Email<input type="email" id="leadEmail" autocomplete="email"></label>
-<label>Company (optional)<input id="leadCompany"></label>
-<label>Role (optional)<input id="leadRole"></label>
+<label>Email<input type="email" id="leadEmail" autocomplete="email" maxlength="254"></label>
+<label>Company (optional)<input id="leadCompany" autocomplete="organization" maxlength="120"></label>
+<label>Role (optional)<input id="leadRole" autocomplete="organization-title" maxlength="120"></label>
 <label>Spend band<select id="leadBand"><option value="">Select</option><option>&lt;$500</option><option>$500–5k</option><option>$5k+</option></select></label>
 </div>
-<input id="leadWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0"><button id="emailBtn" type="button">Email me the report</button>
+<input id="leadWebsite" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0"><button id="emailBtn" type="button">Email me the report</button>
 <button id="downloadBtn" type="button">Download report</button>
 <button id="copyBtn" type="button" class="secondary">Copy summary</button>
 <button id="csvBtn" type="button" class="secondary">Download CSV</button>
@@ -202,7 +205,6 @@
 <button type="button" class="savings-pill-dismiss" id="savingsPillDismiss" aria-label="Dismiss savings pill">&times;</button>
 </div>
 <div class="pixel-burst" id="pixelBurst" aria-hidden="true"></div>
-<script>if(innerWidth<820){var _raf=requestAnimationFrame,_last=0;requestAnimationFrame=function(cb){return _raf(function(t){if(t-_last<33){requestAnimationFrame(cb)}else{_last=t;cb(t)}})}}</script>
 <script defer src="/preview-0.js"></script>
 <script defer src="/preview-1.js"></script>
 <script src="/email.js" defer></script>

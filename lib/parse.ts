@@ -20,10 +20,10 @@ const ALIASES:[RegExp,string][]=[
 ];
 
 function num(raw:string):number{
- const m=raw.replace(/,/g,'').match(/([\d.]+)\s*(k|m|million|thousand|lakh)?/i);
+ const m=raw.replace(/,/g,'').match(/([\d.]+(?:e[+-]?\d+)?)\s*(bn|billion|k|m|million|thousand|lakh)?/i);
  if(!m)return NaN;
  let v=parseFloat(m[1]);const s=(m[2]||'').toLowerCase();
- if(s==='k'||s==='thousand')v*=1e3; else if(s==='m'||s==='million')v*=1e6; else if(s==='lakh')v*=1e5;
+ if(s==='k'||s==='thousand')v*=1e3; else if(s==='m'||s==='million')v*=1e6; else if(s==='bn'||s==='billion')v*=1e9; else if(s==='lakh')v*=1e5;
  return v;
 }
 function find(text:string,patterns:RegExp[]):number{
@@ -40,39 +40,49 @@ export function parseWorkload(textRaw:string):{lines:Line[];inferred:string[];so
  const inferred:string[]=[];
  const guess=(field:string)=>{if(!inferred.includes(field))inferred.push(field)};
 
- let modelId='';for(const[re,id]of ALIASES){if(re.test(text)){modelId=id;break}}
+ let modelId='';for(const[re,id]of ALIASES){if(re.test(text)){modelId=id;if(/gpt[-\s]?4o|chatgpt|openai/.test(text)&&!/gpt[-\s]?4\.1/.test(text))guess('modelId (closest catalogue match)');break}}
  if(!modelId){modelId='claude-sonnet-4';guess('modelId')}
  const model=MODELS.find(m=>m.id===modelId)!;
 
  let requests=NaN;
- const perDay=find(text,[/([\d.,]+)\s*(k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?)?\s*(?:per|\/)\s*day/]);
+ const perDay=find(text,[/([\d.,]+)\s*(bn|billion|k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?)?\s*(?:per|\/)\s*day/]);
  if(Number.isFinite(perDay)){requests=perDay*30;guess('requests (per-day × 30)')}
+ const perWeek=find(text,[/(\d[\d.,]*)\s*(bn|billion|k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?)?\s*(?:per|\/)\s*week/]);
+ if(!Number.isFinite(requests)&&Number.isFinite(perWeek)){requests=perWeek*52/12;guess('requests (per-week × 52/12)')}
+ const perYear=find(text,[/(\d[\d.,]*)\s*(bn|billion|k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?)?\s*(?:per|\/)\s*year/]);
+ if(!Number.isFinite(requests)&&Number.isFinite(perYear)){requests=perYear/12;guess('requests (per-year ÷ 12)')}
+ const perHour=find(text,[/(\d[\d.,]*)\s*(bn|billion|k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?)?\s*(?:per|\/)\s*hour/]);
+ if(!Number.isFinite(requests)&&Number.isFinite(perHour)){requests=perHour*24*30;guess('requests (per-hour × 720)')}
  if(!Number.isFinite(requests))requests=find(text,[
-  /([\d.,]+)\s*(k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?|users?|completions?)\s*(?:per|\/)\s*(?:month|mo\b)/,
-  /([\d.,]+)\s*(k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?)\b/,
+  /([\d.,]+)\s*(bn|billion|k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?|users?|completions?)\s*(?:per|\/)\s*(?:month|mo\b)/,
+  /([\d.,]+)\s*(bn|billion|k|m|million|thousand|lakh)?\s*(?:requests?|chats?|calls?|queries|messages?)\b/,
  ]);
  if(!Number.isFinite(requests)){requests=100000;guess('requests')}
 
  let inputTokens=find(text,[
+  /(?:input|prompt)\s*tokens?\s*[:=]?\s*([\d.,]+)\s*(k)?/,
   /([\d.,]+)\s*(k)?\s*(?:input|prompt)\s*tokens?/,
-  /(?:input|prompt)[^.]{0,20}?([\d.,]+)\s*(k)?\s*tokens?/,
+  /([\d.,]+)\s*(k)?\s*tokens?\s*(?:input|in)\b/,
+  /([\d.,]+)\s*(k)?\s+in\b(?=[^0-9]{0,12}\d)/,
  ]);
  if(!Number.isFinite(inputTokens)){inputTokens=/long (?:system )?prompt|big context|rag|documents?/.test(text)?4000:1500;guess('inputTokens')}
 
  let outputTokens=find(text,[
+  /(?:output|completion|response)\s*tokens?\s*[:=]?\s*([\d.,]+)\s*(k)?/,
   /([\d.,]+)\s*(k)?\s*(?:output|completion|response)\s*tokens?/,
-  /(?:output|completion|response)[^.]{0,20}?([\d.,]+)\s*(k)?\s*tokens?/,
+  /([\d.,]+)\s*(k)?\s*tokens?\s*(?:output|out)\b/,
+  /([\d.,]+)\s*(k)?\s+out\b/,
  ]);
  if(!Number.isFinite(outputTokens)){outputTokens=300;guess('outputTokens')}
 
  let prefixShare=pct(text,[/([\d.]+)\s*%\s*(?:repeated|prefix|same prompt|cached|cache)/,/(?:prefix|repeated|cache)[^.]{0,25}?([\d.]+)\s*%/]);
- if(!Number.isFinite(prefixShare)){prefixShare=/long (?:system )?prompt|same prompt|repeated/.test(text)?.6:.4;guess('prefixShare')}
+ if(!Number.isFinite(prefixShare)){prefixShare=/no (?:repeated|prefix|cache)|nothing repeated/.test(text)?0:/long (?:system )?prompt|same prompt|repeated/.test(text)?.6:.4;guess('prefixShare')}
 
  let waitShare=pct(text,[/([\d.]+)\s*%\s*(?:can wait|wait|overnight|batch|async|delay)/,/(?:can wait|overnight|batch)[^.]{0,25}?([\d.]+)\s*%/]);
- if(!Number.isFinite(waitShare)){waitShare=/overnight|can wait|batch|not urgent/.test(text)?.5:.3;guess('waitShare')}
+ if(!Number.isFinite(waitShare)){waitShare=/nothing can wait|no (?:batch|waiting)|cannot wait|can't wait/.test(text)?0:/overnight|can wait|batch|not urgent/.test(text)?.5:.3;guess('waitShare')}
 
  let easyShare=pct(text,[/([\d.]+)\s*%\s*(?:easy|simple|basic|routable)/,/(?:easy|simple)[^.]{0,25}?([\d.]+)\s*%/]);
- if(!Number.isFinite(easyShare)){easyShare=.4;guess('easyShare')}
+ if(!Number.isFinite(easyShare)){easyShare=/no easy|none (?:are )?easy/.test(text)?0:.4;guess('easyShare')}
 
  let taskType:TaskType='chat';
  if(/classif|categor|label|sentiment|triage/.test(text))taskType='classification';
@@ -88,7 +98,7 @@ export function parseWorkload(textRaw:string):{lines:Line[];inferred:string[];so
  else if(/mid|balanced/.test(text))quality='mid';
  else guess('quality');
 
- const clamp=(v:number,lo:number,hi:number)=>Math.min(hi,Math.max(lo,Math.round(v)));
+ const clamp=(v:number,lo:number,hi:number)=>{const r=Math.min(hi,Math.max(lo,Math.round(v)));if(r!==Math.round(v))guess('values clamped to supported range');return r};
  return{source:'local',inferred,lines:[{
   modelId,requests:clamp(requests,0,1e9),inputTokens:clamp(inputTokens,0,1e6),
   outputTokens:clamp(outputTokens,0,1e6),taskType,quality,prefixShare,waitShare,easyShare,

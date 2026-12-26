@@ -34,8 +34,8 @@ export async function readJson(req:Request,maxBytes=16384):Promise<unknown|null>
  if(!text)return null;
  try{return JSON.parse(text)}catch{return null}
 }
-export function json(body:unknown,status=200){
- return NextResponse.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+export function json(body:unknown,status=200,extra:Record<string,string>={}){
+ return NextResponse.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra}});
 }
 export function guard(req:Request):NextResponse|null{
  if(!sameOrigin(req))return json({error:'Cross-origin request blocked'},403);
@@ -46,7 +46,8 @@ export function safeHttpsUrl(raw:string|undefined):string|null{
  try{const u=new URL(raw);
   if(u.protocol!=='https:')return null;
   if(u.username||u.password)return null;
-  if(/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|\[?::1)/i.test(u.hostname))return null;
+  const h=u.hostname.toLowerCase().replace(/^\[|\]$/g,'');
+  if(h==='localhost'||h.endsWith('.localhost')||h==='::'||h==='::1'||h.startsWith('fe8')||h.startsWith('fe9')||h.startsWith('fea')||h.startsWith('feb')||h.startsWith('fc')||h.startsWith('fd')||h.startsWith('::ffff:')||/^(0\.|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(h))return null;
   if(/\.(local|internal|lan|home)$/i.test(u.hostname))return null;
   return u.toString();
  }catch{return null}

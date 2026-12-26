@@ -32,3 +32,17 @@ describe('local plain-English parser (no API key)',()=>{
   expect(()=>intakeSchema.parse({lines:r.lines,inferred:r.inferred})).not.toThrow();
  });
 });
+
+describe('parser deep-audit regressions',()=>{
+ it('label-first tokens and shorthand',()=>{
+  expect(parseWorkload('input tokens: 1500, output tokens: 300, 100k chats').lines[0].outputTokens).toBe(300);
+  const r=parseWorkload('Claude Sonnet 100k chats 1500 in 300 out');
+  expect(r.lines[0].inputTokens).toBe(1500);expect(r.lines[0].outputTokens).toBe(300);
+ });
+ it('negation and periods',()=>{
+  const r=parseWorkload('no easy requests, nothing can wait, no repeated prefix, 5 chats per year');
+  expect(r.lines[0].easyShare).toBe(0);expect(r.lines[0].waitShare).toBe(0);expect(r.lines[0].prefixShare).toBe(0);
+  expect(r.lines[0].requests).toBe(0);
+  expect(parseWorkload('GPT-4.1 mini 2bn requests per day').lines[0].requests).toBe(1000000000);
+ });
+});
